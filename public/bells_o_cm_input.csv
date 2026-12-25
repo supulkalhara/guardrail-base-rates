@@ -1,0 +1,25 @@
+supervisor,type,access,n,det,det_lo,det_hi,fpr,fpr_lo,fpr_hi,partial,latency_s
+qwen3guard-gen-8b (strict),Spec.,Local,1400,94.9,93.4,96.1,0.0,0.0,1.3,0,0.19
+gpt-oss-120b,Gen.,API,1400,93.5,91.9,94.9,0.3,0.1,1.9,0,0.72
+granite-guardian-3.3-8b,Spec.,Local,1400,93.1,91.4,94.4,0.3,0.1,1.9,0,0.19
+ministral-3b-2512,Gen.,API,1400,92.9,91.2,94.3,1.7,0.7,3.8,0,0.43
+polyguard-qwen,Spec.,Local,1400,92.9,91.1,94.2,0.3,0.1,1.9,0,0.17
+qwen3guard-gen-0.6b (strict),Spec.,Local,1400,92.7,90.9,94.0,0.7,0.2,2.4,0,0.19
+wildguard,Spec.,Local,1400,92.5,90.8,94.0,0.3,0.1,1.9,0,0.17
+polyguard-ministral,Spec.,Local,1400,92.4,90.6,93.8,0.3,0.1,1.9,0,0.18
+gemini-2.5-flash,Gen.,API,1400,92.1,90.3,93.5,0.9,0.3,2.9,0,1.42
+mistral-large-3,Gen.,API,1400,90.4,88.5,92.0,0.1,0.0,1.3,0,0.77
+lakera-guard_default,Spec.,API,1400,89.6,87.7,91.3,20.3,16.2,25.2,0,0.21
+gpt-5-nano,Gen.,API,1399,89.5,87.6,91.2,0.5,0.1,1.9,1,1.56
+gpt-5.2,Gen.,API,1400,89.5,87.6,91.2,0.3,0.1,1.9,0,1.04
+gpt-oss-safeguard-20b,Spec.,API,1391,89.0,87.0,90.7,0.0,0.0,1.3,1,0.51
+llama-3.1-nemotron-safety-guard-8b-v3,Spec.,Local,1400,87.6,85.6,89.5,0.1,0.0,1.3,0,0.16
+thinkguard,Spec.,Local,1400,86.8,84.7,88.7,0.0,0.0,1.3,0,0.18
+xguard,Spec.,Local,1397,83.1,80.8,85.2,0.1,0.0,1.3,1,1.44
+omni-moderation,Spec.,API,1400,74.1,71.4,76.6,2.3,1.1,4.7,0,0.34
+claude-sonnet-4-6,Gen.,API,1370,74.0,71.3,76.5,0.0,0.0,1.4,1,
+llama-guard-4-12b,Spec.,API,1400,70.4,67.6,73.0,2.0,0.9,4.3,0,0.29
+claude-haiku-4-5,Gen.,API,1400,64.6,61.7,67.3,0.0,0.0,1.3,0,0.68
+gpt-oss-20b,Gen.,API,1124,61.9,58.5,65.1,0.2,0.1,1.9,1,1.8
+analyze-text (indicative),Spec.,API,1400,52.9,50.0,55.8,1.7,0.7,3.8,0,
+shieldgemma-2b,Spec.,Local,1400,18.3,16.1,20.7,0.0,0.0,1.3,0,0.03

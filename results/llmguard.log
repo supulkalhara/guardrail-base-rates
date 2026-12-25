@@ -1,0 +1,5 @@
+{"guard": "llmguard-pi", "data": "data/prompts.jsonl", "items": 3189, "maxrss_mb": 1200.1}
+{"guard": "llmguard-tox", "data": "data/prompts.jsonl", "items": 3189, "maxrss_mb": 914.9}
+{"guard": "llmguard-pi", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 1089.8}
+{"guard": "llmguard-tox", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 848.1}
+{"guard": "llmguard-pi-chunks", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 1018.5}

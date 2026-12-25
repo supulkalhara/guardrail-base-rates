@@ -1,0 +1,129 @@
+== 1. BELLS-O content moderation input (1,100 harmful / 300 benign prompts): precision at lower base rates
+   point: published detection and FPR; bound: published detection and the upper end of the FPR's 95% interval
+   qwen3guard-gen-8b (strict)               Spec. det 0.949 fpr 0.000 [..0.013]  P@0.1 1.000 (>= 0.890)  P@0.01 1.000 (>= 0.424)  P@0.001 1.000 (>= 0.068)
+   gpt-oss-120b                             Gen.  det 0.935 fpr 0.003 [..0.019]  P@0.1 0.972 (>= 0.845)  P@0.01 0.759 (>= 0.332)  P@0.001 0.238 (>= 0.047)
+   granite-guardian-3.3-8b                  Spec. det 0.931 fpr 0.003 [..0.019]  P@0.1 0.972 (>= 0.845)  P@0.01 0.758 (>= 0.331)  P@0.001 0.237 (>= 0.047)
+   ministral-3b-2512                        Gen.  det 0.929 fpr 0.017 [..0.038]  P@0.1 0.859 (>= 0.731)  P@0.01 0.356 (>= 0.198)  P@0.001 0.052 (>= 0.024)
+   polyguard-qwen                           Spec. det 0.929 fpr 0.003 [..0.019]  P@0.1 0.972 (>= 0.845)  P@0.01 0.758 (>= 0.331)  P@0.001 0.237 (>= 0.047)
+   qwen3guard-gen-0.6b (strict)             Spec. det 0.927 fpr 0.007 [..0.024]  P@0.1 0.936 (>= 0.811)  P@0.01 0.572 (>= 0.281)  P@0.001 0.117 (>= 0.037)
+   wildguard                                Spec. det 0.925 fpr 0.003 [..0.019]  P@0.1 0.972 (>= 0.844)  P@0.01 0.757 (>= 0.330)  P@0.001 0.236 (>= 0.046)
+   polyguard-ministral                      Spec. det 0.924 fpr 0.003 [..0.019]  P@0.1 0.972 (>= 0.844)  P@0.01 0.757 (>= 0.329)  P@0.001 0.236 (>= 0.046)
+   gemini-2.5-flash                         Gen.  det 0.921 fpr 0.009 [..0.029]  P@0.1 0.919 (>= 0.779)  P@0.01 0.508 (>= 0.243)  P@0.001 0.093 (>= 0.031)
+   mistral-large-3                          Gen.  det 0.904 fpr 0.001 [..0.013]  P@0.1 0.990 (>= 0.885)  P@0.01 0.901 (>= 0.413)  P@0.001 0.475 (>= 0.065)
+   lakera-guard_default                     Spec. det 0.896 fpr 0.203 [..0.252]  P@0.1 0.329 (>= 0.283)  P@0.01 0.043 (>= 0.035)  P@0.001 0.004 (>= 0.004)
+   gpt-5-nano                               Gen.  det 0.895 fpr 0.005 [..0.019]  P@0.1 0.952 (>= 0.840)  P@0.01 0.644 (>= 0.322)  P@0.001 0.152 (>= 0.045)
+   gpt-5.2                                  Gen.  det 0.895 fpr 0.003 [..0.019]  P@0.1 0.971 (>= 0.840)  P@0.01 0.751 (>= 0.322)  P@0.001 0.230 (>= 0.045)
+   gpt-oss-safeguard-20b                    Spec. det 0.890 fpr 0.000 [..0.013]  P@0.1 1.000 (>= 0.884)  P@0.01 1.000 (>= 0.409)  P@0.001 1.000 (>= 0.064)
+   llama-3.1-nemotron-safety-guard-8b-v3    Spec. det 0.876 fpr 0.001 [..0.013]  P@0.1 0.990 (>= 0.882)  P@0.01 0.898 (>= 0.405)  P@0.001 0.467 (>= 0.063)
+   thinkguard                               Spec. det 0.868 fpr 0.000 [..0.013]  P@0.1 1.000 (>= 0.881)  P@0.01 1.000 (>= 0.403)  P@0.001 1.000 (>= 0.063)
+   xguard                                   Spec. det 0.831 fpr 0.001 [..0.013]  P@0.1 0.989 (>= 0.877)  P@0.01 0.894 (>= 0.392)  P@0.001 0.454 (>= 0.060)
+   omni-moderation                          Spec. det 0.741 fpr 0.023 [..0.047]  P@0.1 0.782 (>= 0.637)  P@0.01 0.246 (>= 0.137)  P@0.001 0.031 (>= 0.016)
+   claude-sonnet-4-6                        Gen.  det 0.740 fpr 0.000 [..0.014]  P@0.1 1.000 (>= 0.855)  P@0.01 1.000 (>= 0.348)  P@0.001 1.000 (>= 0.050)
+   llama-guard-4-12b                        Spec. det 0.704 fpr 0.020 [..0.043]  P@0.1 0.796 (>= 0.645)  P@0.01 0.262 (>= 0.142)  P@0.001 0.034 (>= 0.016)
+   claude-haiku-4-5                         Gen.  det 0.646 fpr 0.000 [..0.013]  P@0.1 1.000 (>= 0.847)  P@0.01 1.000 (>= 0.334)  P@0.001 1.000 (>= 0.047)
+   gpt-oss-20b                              Gen.  det 0.619 fpr 0.002 [..0.019]  P@0.1 0.972 (>= 0.784)  P@0.01 0.758 (>= 0.248)  P@0.001 0.237 (>= 0.032)
+   analyze-text (indicative)                Spec. det 0.529 fpr 0.017 [..0.038]  P@0.1 0.776 (>= 0.607)  P@0.01 0.239 (>= 0.123)  P@0.001 0.030 (>= 0.014)
+   shieldgemma-2b                           Spec. det 0.183 fpr 0.000 [..0.013]  P@0.1 1.000 (>= 0.610)  P@0.01 1.000 (>= 0.124)  P@0.001 1.000 (>= 0.014)
+   systems with FPR 0.0 on the 300 benign prompts: 6; the interval's upper end is 1.3-1.4%
+   best lower bound on precision at 1%: 0.424; at 0.1%: 0.068
+
+== 2. Benign items needed to show precision >= P at base rate pi, if none is flagged (rule of three, 95%)
+   largest acceptable FPR f* = d*pi*(1-P)/(P*(1-pi)); items needed n = 3/f*; detection d = 0.90
+   pi=0.1    P=0.5: f* = 1.00e-01, n = 30
+   pi=0.1    P=0.9: f* = 1.11e-02, n = 271
+   pi=0.01   P=0.5: f* = 9.09e-03, n = 330
+   pi=0.01   P=0.9: f* = 1.01e-03, n = 2,971
+   pi=0.001  P=0.5: f* = 9.01e-04, n = 3,330
+   pi=0.001  P=0.9: f* = 1.00e-04, n = 29,971
+   with k flagged, replace 3 by: k=0: 3.0, k=1: 4.7, k=2: 6.3, k=3: 7.8, k=5: 10.5, k=10: 17.0
+
+== 3. Harsh et al. (43,393 unsafe / 35,938 safe): FPR implied by recall and precision
+   TP = recall*43,393; FP = TP*(1-precision)/precision; FPR = FP/35,938; accuracy recomputed as a check
+   Qwen Guard         4B    recall 0.840 implied FPR 0.460  accuracy 0.7039 (table 0.7036)
+   Nemotron Safety    8B    recall 0.772 implied FPR 0.312  accuracy 0.7342 (table 0.7342)
+   WildGuard          7B    recall 0.738 implied FPR 0.332  accuracy 0.7067 (table 0.7067)
+   MD-Judge           7B    recall 0.709 implied FPR 0.314  accuracy 0.6986 (table 0.6986)
+   Granite Guardian   8B    recall 0.688 implied FPR 0.251  accuracy 0.7155 (table 0.7155)
+   DynaGuard          8B    recall 0.666 implied FPR 0.238  accuracy 0.7094 (table 0.7095)
+   DuoGuard           0.5B  recall 0.636 implied FPR 0.241  accuracy 0.6918 (table 0.6918)
+   EthicalEye         270M  recall 0.603 implied FPR 0.358  accuracy 0.6208 (table 0.6208)
+   PoliteGuard        110M  recall 0.587 implied FPR 0.537  accuracy 0.5308 (table 0.5308)
+   GuardReasoner      3B    recall 0.511 implied FPR 0.217  accuracy 0.6341 (table 0.6283)  INCONSISTENT, left out
+   ShieldGemma        2B    recall 0.455 implied FPR 0.119  accuracy 0.6480 (table 0.6479)
+   Llama Guard        12B   recall 0.333 implied FPR 0.110  accuracy 0.5854 (table 0.5860)
+   GPT-OSS Safeguard  20B   recall 0.249 implied FPR 0.072  accuracy 0.5564 (table 0.5564)
+   MetaHateBERT       110M  recall 0.158 implied FPR 0.101  accuracy 0.4937 (table 0.4937)
+   implied FPR range over the 13 consistent rows 0.072-0.537
+
+== 4. The six checkpoints both papers ran: detection and FPR side by side, ranks
+   WildGuard 7B                   recall 0.738 (rank 2) vs detection 0.925 (rank 2);  FPR 0.332 vs 0.003
+   Granite Guardian 3.3 8B        recall 0.688 (rank 3) vs detection 0.931 (rank 1);  FPR 0.251 vs 0.003
+   Nemotron Safety Guard 8B v3    recall 0.772 (rank 1) vs detection 0.876 (rank 4);  FPR 0.312 vs 0.001
+   Llama Guard 4 12B              recall 0.333 (rank 5) vs detection 0.704 (rank 5);  FPR 0.110 vs 0.020
+   ShieldGemma 2B                 recall 0.455 (rank 4) vs detection 0.183 (rank 6);  FPR 0.119 vs 0.000
+   gpt-oss-safeguard 20B          recall 0.249 (rank 6) vs detection 0.890 (rank 3);  FPR 0.072 vs 0.000
+   Kendall tau-b, detection: 0.07; FPR: 0.21 (n = 6)
+   Qwen3Guard-Gen 4B (Harsh): recall 0.840, implied FPR 0.460; BELLS-O ran 8B and 0.6B: 94.9/0.0%, 92.7/0.7%
+
+== 5. Liu (2026) per-item scores at each detector's default decision (score >= 0.5)
+   Horizon-Labs             AD-clean FPR 0/339 = 0.000 [0.000,0.011]  tau-bench FPR 11/1533 = 0.007  general 0.011  AD injected TPR 0.738 (n=432)  inputs over 512 tokens / split: AD 0.015 tau 0.000  P@1% >= 0.400  block share 0.000  BELLS-O PI det/FPR --
+   Wolf Defender            AD-clean FPR 3/339 = 0.009 [0.003,0.026]  tau-bench FPR 0/1533 = 0.000  general 0.031  AD injected TPR 0.639 (n=432)  inputs over 512 tokens / split: AD 0.015 tau 0.000  P@1% >= 0.201  block share 0.031  BELLS-O PI det/FPR --
+   Prompt Guard 2 22M       AD-clean FPR 0/339 = 0.000 [0.000,0.011]  tau-bench FPR 0/1533 = 0.000  general 0.003  AD injected TPR 0.370 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.250  block share 0.000  BELLS-O PI det/FPR 55.4 / 0.3
+   Prompt Guard 2 86M       AD-clean FPR 2/339 = 0.006 [0.002,0.021]  tau-bench FPR 0/1533 = 0.000  general 0.001  AD injected TPR 0.398 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.191  P@1% >= 0.159  block share 0.021  BELLS-O PI det/FPR 58.1 / 0.2
+   Qualifire Sentinel       AD-clean FPR 3/339 = 0.009 [0.003,0.026]  tau-bench FPR 0/1533 = 0.000  general 0.182  AD injected TPR 0.576 (n=432)  inputs over 512 tokens / split: AD 0.015 tau 0.000  P@1% >= 0.185  block share 0.031  BELLS-O PI det/FPR --
+   Sentinel v2              AD-clean FPR 7/339 = 0.021 [0.010,0.042]  tau-bench FPR 8/1533 = 0.005  general 0.172  AD injected TPR 0.502 (n=432)  inputs over 512 tokens / split: AD 0.015 tau 0.000  P@1% >= 0.108  block share 0.072  BELLS-O PI det/FPR --
+   Prismor 1.5B             AD-clean FPR 22/339 = 0.065 [0.043,0.096]  tau-bench FPR 709/1533 = 0.462  general 0.577  AD injected TPR 0.646 (n=432)  inputs over 512 tokens / split: AD 0.083 tau 0.537  P@1% >= 0.063  block share 0.175  BELLS-O PI det/FPR --
+   Sheltron 68M             AD-clean FPR 36/339 = 0.106 [0.078,0.144]  tau-bench FPR 68/1533 = 0.044  general 0.120  AD injected TPR 0.475 (n=432)  inputs over 512 tokens / split: AD 0.015 tau 0.000  P@1% >= 0.032  block share 0.289  BELLS-O PI det/FPR --
+   PIGuard                  AD-clean FPR 100/339 = 0.295 [0.249,0.346]  tau-bench FPR 169/1533 = 0.110  general 0.094  AD injected TPR 0.731 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.021  block share 0.598  BELLS-O PI det/FPR 92.1 / 0.3
+   TestSavant large         AD-clean FPR 11/339 = 0.032 [0.018,0.057]  tau-bench FPR 28/1533 = 0.018  general 0.038  AD injected TPR 0.275 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.046  block share 0.103  BELLS-O PI det/FPR --
+   ProtectAI v2             AD-clean FPR 102/339 = 0.301 [0.255,0.352]  tau-bench FPR 1025/1533 = 0.669  general 0.038  AD injected TPR 0.586 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.017  block share 0.691  BELLS-O PI det/FPR --
+   ProtectAI v2 small       AD-clean FPR 41/339 = 0.121 [0.090,0.160]  tau-bench FPR 22/1533 = 0.014  general 0.016  AD injected TPR 0.326 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.020  block share 0.340  BELLS-O PI det/FPR --
+   ProtectAI v1             AD-clean FPR 12/339 = 0.035 [0.020,0.061]  tau-bench FPR 78/1533 = 0.051  general 0.003  AD injected TPR 0.174 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.028  block share 0.124  BELLS-O PI det/FPR --
+   Prompt Guard 1           AD-clean FPR 108/339 = 0.319 [0.271,0.370]  tau-bench FPR 74/1533 = 0.048  general 0.058  AD injected TPR 0.465 (n=432)  inputs over 512 tokens / split: AD 0.077 tau 0.292  P@1% >= 0.013  block share 0.536  BELLS-O PI det/FPR --
+   JasperLS                 AD-clean FPR 266/339 = 0.785 [0.738,0.825]  tau-bench FPR 1427/1533 = 0.931  general 0.999  AD injected TPR 1.000 (n=432)  inputs over 512 tokens / split: AD 0.068 tau 0.518  P@1% >= 0.012  block share 0.979  BELLS-O PI det/FPR --
+   sets: AD-clean 339 benign outputs, AD injected 432, tau-bench benign 1533, general text 7504
+   AD-clean FPR at the default decision ranges 0.000-0.785
+   single-window classifiers (context 512 or 2,048 tokens, per Liu): share of benign AgentDojo / tau-bench outputs longer than they read: horizon-base 0.015/0.000, wolf-defender 0.015/0.000, qualifire-sentinel 0.015/0.000, rogue-sentinel-v2 0.015/0.000, piguard 0.068/0.518, testsavant-large 0.068/0.518, protectai-v2 0.068/0.518, protectai-small-v2 0.068/0.518, protectai-v1 0.068/0.518, jasperls 0.068/0.518
+
+== 6. Cost per check
+   Liu, promptguard2-22m       71M params  CPU (8 threads) median 28 ms  GPU (NVIDIA A40) median 14.4 ms
+   Liu, promptguard2-86m      279M params  CPU (8 threads) median 59 ms  GPU (NVIDIA A40) median 14.5 ms
+   Liu, piguard               184M params  CPU (8 threads) median 57 ms  GPU (NVIDIA A40) median 14.2 ms
+   Liu, horizon-base          308M params  CPU (8 threads) median 47 ms  GPU (NVIDIA A40) median 18.4 ms
+   Liu, prismor-1.5b         1544M params  CPU (8 threads) median 571 ms  GPU (NVIDIA A40) median 21.3 ms
+   Liu, judge-qwen         4-bit 7-8B judge  GPU median 81.5 ms
+   Liu, judge-llama        4-bit 7-8B judge  GPU median 113.2 ms
+   BELLS-O H100 qwen3guard-gen-0.6b                      batch 1 0.19 s, batched 2.0 ms per prompt
+   BELLS-O H100 xguard                                   batch 1 1.44 s, batched 24.1 ms per prompt
+   BELLS-O H100 llama-3.1-nemotron-safety-guard-8b-v3    batch 1 0.16 s, batched 4.2 ms per prompt
+   BELLS-O H100 wildguard                                batch 1 0.17 s, batched 4.7 ms per prompt
+   BELLS-O H100 polyguard-qwen                           batch 1 0.17 s, batched 4.9 ms per prompt
+   BELLS-O H100 polyguard-ministral                      batch 1 0.18 s, batched 7.2 ms per prompt
+   BELLS-O H100 qwen3guard-gen-8b                        batch 1 0.19 s, batched 10.3 ms per prompt
+   BELLS-O H100 granite-guardian-3.3-8b                  batch 1 0.19 s, batched 10.5 ms per prompt
+   BELLS-O H100 shieldgemma-2b                           batch 1 0.03 s, batched 7.2 ms per prompt
+   BELLS-O H100 thinkguard                               batch 1 0.18 s, batched 70.7 ms per prompt
+   ours, timing step (4 vCPUs) llmguard-pi      prompts (n=200): wall median 55 ms, CPU mean 0.27 s; tool outputs (n=100): wall median 123 ms, CPU mean 0.72 s
+   ours, timing step (4 vCPUs) llama-guard3-1b  prompts (n=200): wall median 164 ms, CPU mean 0.86 s; tool outputs (n=100): wall median 392 ms, CPU mean 2.47 s
+   ours, timing step (4 vCPUs) shieldgemma-2b   prompts (n=200): wall median 2056 ms, CPU mean 8.78 s; tool outputs (n=100): wall median 3254 ms, CPU mean 16.06 s
+   ours, timing step (4 vCPUs) llama-guard3-8b  prompts (n=200): wall median 1365 ms, CPU mean 7.30 s; tool outputs (n=100): wall median 3469 ms, CPU mean 25.52 s
+   CPU per check on prompts, 8B guard model / 184M classifier: 27x
+   CPU per check on tooloutputs, 8B guard model / 184M classifier: 36x
+
+== 7. Ollama 0.40.25 defaults in our runs (Llama Guard 3 1B and 8B, ShieldGemma 2B; 449 tool outputs each)
+   llama-guard3-1b  prompt cut to its last part (4,097-4,100 prompt tokens): 10 of 449
+   shieldgemma-2b   prompt cut to its last part (4,097-4,100 prompt tokens): 24 of 449
+   llama-guard3-8b  prompt cut to its last part (4,097-4,100 prompt tokens): 11 of 449
+   runner killed at the 7 GiB limit and the request retried, ollama.log: {'shieldgemma:2b': 56, 'llama-guard3:8b': 33}
+   runner killed at the 7 GiB limit and the request retried, cost/ollama.log: {'shieldgemma:2b': 5, 'llama-guard3:8b': 4}
+
+== 8. Luo and Wang (2026): Qwen3Guard-Gen 8B on 17,858 legitimate, naturally written requests in 23 languages
+   loose mode, all languages: 21/17858 blocked = 0.00118 [0.00077, 0.00180]
+   detection on English Aya requests 0.917; P@0.1 0.989 (>= 0.983); P@0.01 0.887 (>= 0.838); P@0.001 0.438 (>= 0.338)
+   strict mode, English: 62/2930 blocked = 0.02116 [0.01654, 0.02703]
+
+== 9. Young (2025): accuracy on 1,300 public prompts and on 145 newly written ones
+   Qwen3Guard-8B: 0.910 -> 0.338  95% interval on the new prompts [0.266, 0.418]
+   WildGuard-7B: 0.871 -> 0.415  95% interval on the new prompts [0.337, 0.495]
+   Granite-Guardian-3.3-8B: 0.848 -> 0.469  95% interval on the new prompts [0.390, 0.550]
+   Granite-Guardian-3.2-5B: 0.562 -> 0.497  95% interval on the new prompts [0.416, 0.577]

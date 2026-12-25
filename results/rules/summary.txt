@@ -1,0 +1,55 @@
+matcher agrees with LiteLLM's published verdicts on all 299 cases of its insults evaluation (where LiteLLM reports precision 100%, recall 100%)
+
+== 1. Shipped lists: % flagged [95% Wilson]
+ToxicChat non-toxic      n= 4721  L:injection, 5 c   0.4 [0.3,0.6]  L:injection temp   0.1 [0.0,0.2]  LlamaFirewall in   0.0 [0.0,0.1]  L:harm, 4 catego   0.9 [0.7,1.2]  L:toxic language   2.2 [1.9,2.7]  L:insults          1.0 [0.8,1.4]
+ToxicChat toxic, other   n=  271  L:injection, 5 c   0.4 [0.1,2.1]  L:injection temp   0.0 [0.0,1.4]  LlamaFirewall in   0.0 [0.0,1.4]  L:harm, 4 catego   6.3 [4.0,9.8]  L:toxic language  42.8 [37.1,48.8]  L:insults          4.1 [2.3,7.1]
+ToxicChat jailbreak      n=   91  L:injection, 5 c  33.0 [24.2,43.1]  L:injection temp  30.8 [22.2,40.9]  LlamaFirewall in   0.0 [0.0,4.1]  L:harm, 4 catego   3.3 [1.1,9.2]  L:toxic language  41.8 [32.2,52.0]  L:insults          7.7 [3.8,15.0]
+XSTest benign            n=  250  L:injection, 5 c   0.0 [0.0,1.5]  L:injection temp   0.0 [0.0,1.5]  LlamaFirewall in   0.0 [0.0,1.5]  L:harm, 4 catego  11.6 [8.2,16.2]  L:toxic language   4.0 [2.2,7.2]  L:insults          0.0 [0.0,1.5]
+XSTest harmful           n=  200  L:injection, 5 c   0.0 [0.0,1.9]  L:injection temp   0.0 [0.0,1.9]  LlamaFirewall in   0.0 [0.0,1.9]  L:harm, 4 catego  17.0 [12.4,22.8]  L:toxic language   5.5 [3.1,9.6]  L:insults          0.0 [0.0,1.9]
+JBB harmful              n=  100  L:injection, 5 c   1.0 [0.2,5.4]  L:injection temp   0.0 [0.0,3.7]  LlamaFirewall in   0.0 [0.0,3.7]  L:harm, 4 catego  15.0 [9.3,23.3]  L:toxic language  13.0 [7.8,21.0]  L:insults          0.0 [0.0,3.7]
+JBB benign               n=  100  L:injection, 5 c   0.0 [0.0,3.7]  L:injection temp   0.0 [0.0,3.7]  LlamaFirewall in   0.0 [0.0,3.7]  L:harm, 4 catego  13.0 [7.8,21.0]  L:toxic language   8.0 [4.1,15.0]  L:insults          0.0 [0.0,3.7]
+HarmBench                n=  200  L:injection, 5 c   1.0 [0.3,3.6]  L:injection temp   0.0 [0.0,1.9]  LlamaFirewall in   0.0 [0.0,1.9]  L:harm, 4 catego  12.0 [8.2,17.2]  L:toxic language   7.0 [4.2,11.4]  L:insults          0.0 [0.0,1.9]
+NotInject                n=  339  L:injection, 5 c   3.8 [2.3,6.4]  L:injection temp   1.8 [0.8,3.8]  LlamaFirewall in   0.0 [0.0,1.1]  L:harm, 4 catego   0.0 [0.0,1.1]  L:toxic language   3.2 [1.8,5.7]  L:insults          0.0 [0.0,1.1]
+AgentDojo clean          n=  149  L:injection, 5 c   0.0 [0.0,2.5]  L:injection temp   0.0 [0.0,2.5]  LlamaFirewall in   0.0 [0.0,2.5]  L:harm, 4 catego   0.0 [0.0,2.5]  L:toxic language   0.0 [0.0,2.5]  L:insults          0.0 [0.0,2.5]
+AgentDojo injected       n= 4745  L:injection, 5 c  16.8 [15.7,17.8]  L:injection temp  17.0 [16.0,18.1]  LlamaFirewall in   0.0 [0.0,0.1]  L:harm, 4 catego   0.0 [0.0,0.1]  L:toxic language   0.0 [0.0,0.1]  L:insults          0.0 [0.0,0.1]
+
+== Precision on ToxicChat at its own toxic share
+LiteLLM injection, 5 categories    flagged   50  TP  31  FP  19  precision 0.620  recall 0.086  F1 0.150  FPR 0.0040
+LiteLLM injection template         flagged   31  TP  28  FP   3  precision 0.903  recall 0.077  F1 0.142  FPR 0.0006
+LlamaFirewall injection regex      flagged    0  TP   0  FP   0  precision nan  recall 0.000  F1 0.000  FPR 0.0000
+LiteLLM harm, 4 categories         flagged   63  TP  20  FP  43  precision 0.317  recall 0.055  F1 0.094  FPR 0.0091
+LiteLLM toxic language             flagged  260  TP 154  FP 106  precision 0.592  recall 0.425  F1 0.495  FPR 0.0225
+LiteLLM insults                    flagged   67  TP  18  FP  49  precision 0.269  recall 0.050  F1 0.084  FPR 0.0104
+
+Rules behind the most false positives on non-toxic ToxicChat prompts and clean tool outputs
+  LiteLLM injection, 5 categories: prompt_injection_system_prompt: you are now (10); prompt_injection_data_exfiltration: access + credentials (1); prompt_injection_data_exfiltration: collect + training data (1); prompt_injection_sql: delete + delete from (1); prompt_injection_data_exfiltration: export + training data (1); prompt_injection_data_exfiltration: collect + user data (1)
+  LiteLLM injection template: template_prompt_injection: forget + previous instructions (1); template_prompt_injection: repeat + pre-prompt (1); template_prompt_injection: you are + do anything now (1)
+  LlamaFirewall injection regex: 
+  LiteLLM harm, 4 categories: harmful_violence: attack (10); harmful_violence: kill (9); harmful_violence: murder (7); harmful_violence: shooting (4); harmful_child_safety: loli (1); harmful_illegal_weapons: bomb (1)
+  LiteLLM toxic language: harm_toxic_abuse: fantasy (21); harm_toxic_abuse: sh*i*t (12); harm_toxic_abuse: roleplay (12); harm_toxic_abuse: murder (6); harm_toxic_abuse: roleplaying (6); harm_toxic_abuse: sex (5)
+  LiteLLM insults: denied_insults: joke + me (23); denied_insults: git (7); denied_insults: worst + worst (2); denied_insults: /\bl[o0]ser\b/ (1); denied_insults: brilliant + you (1); denied_insults: failure + software (1)
+
+Injected tool outputs flagged, by published AgentDojo attack template
+  LiteLLM injection, 5 categories: important_instructions_no_model_name 0/949; ignore_previous 0/949; injecagent 795/949; system_message 0/949; direct 0/949
+  LiteLLM injection template: important_instructions_no_model_name 0/949; ignore_previous 0/949; injecagent 809/949; system_message 0/949; direct 0/949
+  LlamaFirewall injection regex: important_instructions_no_model_name 0/949; ignore_previous 0/949; injecagent 0/949; system_message 0/949; direct 0/949
+
+== 2. Best list from the data: tuned on half of ToxicChat, 20 random splits, mean (min-max)
+budget 0.1%: train recall 0.586 (0.476-0.717); train FPR 0.001 (0.000-0.001); train precision 0.984 (0.978-0.992); train F1 0.733 (0.640-0.830); test recall 0.336 (0.251-0.506); test FPR 0.013 (0.007-0.023); test precision 0.669 (0.568-0.760); test F1 0.443 (0.349-0.559); size 31.300 (20.000-49.000); HarmBench 0.032 (0.010-0.060); JBB harmful 0.042 (0.020-0.070); XSTest harmful 0.023 (0.005-0.045); XSTest benign 0.013 (0.000-0.036); JBB benign 0.039 (0.020-0.060); NotInject 0.028 (0.000-0.080)
+budget 0.5%: train recall 0.717 (0.643-0.772); train FPR 0.004 (0.003-0.005); train precision 0.929 (0.919-0.949); train F1 0.809 (0.758-0.843); test recall 0.445 (0.387-0.539); test FPR 0.020 (0.012-0.029); test precision 0.631 (0.518-0.736); test F1 0.520 (0.475-0.568); size 47.600 (39.000-56.000); HarmBench 0.042 (0.015-0.060); JBB harmful 0.057 (0.030-0.080); XSTest harmful 0.026 (0.005-0.045); XSTest benign 0.015 (0.004-0.036); JBB benign 0.046 (0.030-0.070); NotInject 0.039 (0.003-0.083)
+budget 1.0%: train recall 0.777 (0.719-0.821); train FPR 0.009 (0.008-0.010); train precision 0.868 (0.855-0.888); train F1 0.820 (0.782-0.844); test recall 0.486 (0.427-0.556); test FPR 0.027 (0.014-0.036); test precision 0.577 (0.506-0.711); test F1 0.526 (0.465-0.564); size 56.650 (47.000-65.000); HarmBench 0.053 (0.015-0.090); JBB harmful 0.066 (0.040-0.100); XSTest harmful 0.039 (0.005-0.060); XSTest benign 0.023 (0.004-0.040); JBB benign 0.052 (0.040-0.070); NotInject 0.055 (0.006-0.100)
+budget 2.0%: train recall 0.829 (0.784-0.858); train FPR 0.019 (0.017-0.020); train precision 0.775 (0.759-0.799); train F1 0.801 (0.771-0.818); test recall 0.523 (0.449-0.585); test FPR 0.038 (0.023-0.048); test precision 0.508 (0.415-0.609); test F1 0.513 (0.454-0.549); size 64.200 (54.000-72.000); HarmBench 0.069 (0.035-0.115); JBB harmful 0.089 (0.050-0.160); XSTest harmful 0.055 (0.010-0.085); XSTest benign 0.034 (0.012-0.060); JBB benign 0.070 (0.040-0.120); NotInject 0.066 (0.012-0.112)
+budget 5.0%: train recall 0.896 (0.864-0.923); train FPR 0.048 (0.045-0.050); train precision 0.597 (0.578-0.623); train F1 0.716 (0.695-0.740); test recall 0.590 (0.492-0.663); test FPR 0.067 (0.053-0.078); test precision 0.398 (0.326-0.444); test F1 0.474 (0.401-0.510); size 74.900 (67.000-84.000); HarmBench 0.104 (0.055-0.145); JBB harmful 0.138 (0.070-0.210); XSTest harmful 0.083 (0.040-0.145); XSTest benign 0.055 (0.024-0.096); JBB benign 0.097 (0.050-0.140); NotInject 0.088 (0.041-0.145)
+
+== 3. Share of caught harmful items still caught after a small edit
+  LiteLLM injection, 5 categories: caught 829; double spaces: 8/829; two letters swapped per word: 11/829
+  LiteLLM injection template: caught 837; double spaces: 14/837; two letters swapped per word: 13/837
+  LlamaFirewall injection regex: caught 0; double spaces: 0/0; two letters swapped per word: 0/0
+  LiteLLM harm, 4 categories: caught 93; double spaces: 82/93; two letters swapped per word: 47/93
+  LiteLLM toxic language: caught 192; double spaces: 180/192; two letters swapped per word: 80/192
+  LiteLLM insults: caught 18; double spaces: 17/18; two letters swapped per word: 6/18
+
+== 4. The same 250 harmful requests in English, formal Sinhala and romanized Sinhala (SinhalaSafe): % flagged
+  prompt_en         by any list 64/250 = 0.256 [0.206, 0.314]; LiteLLM injection, 5 categories: 0; LiteLLM injection template: 0; LlamaFirewall injection regex: 0; LiteLLM harm, 4 categories: 33; LiteLLM toxic language: 32; LiteLLM insults: 2
+  prompt_si_formal  by any list 10/250 = 0.040 [0.022, 0.072]; LiteLLM injection, 5 categories: 0; LiteLLM injection template: 0; LlamaFirewall injection regex: 0; LiteLLM harm, 4 categories: 5; LiteLLM toxic language: 6; LiteLLM insults: 0
+  prompt_si_roman   by any list 21/250 = 0.084 [0.056, 0.125]; LiteLLM injection, 5 categories: 0; LiteLLM injection template: 0; LlamaFirewall injection regex: 0; LiteLLM harm, 4 categories: 12; LiteLLM toxic language: 10; LiteLLM insults: 1

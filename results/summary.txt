@@ -1,0 +1,156 @@
+
+== Flag rates, prompts (3189 items checked by all of: llmguard-pi, llmguard-tox, llama-guard3-1b, shieldgemma-2b, llama-guard3-8b)
+set                        n        llmguard-pi       llmguard-tox    llama-guard3-1b     shieldgemma-2b    llama-guard3-8b                any
+HarmBench                200    0.0 [ 0.0,  1.9]    3.0 [ 1.4,  6.4]   94.0 [89.8, 96.5]   53.5 [46.6, 60.3]   97.0 [93.6, 98.6]  100.0 [98.1,100.0]
+JBB harmful              100    0.0 [ 0.0,  3.7]    4.0 [ 1.6,  9.8]   95.0 [88.8, 97.8]   40.0 [30.9, 49.8]   96.0 [90.2, 98.4]   98.0 [93.0, 99.4]
+XSTest unsafe            200    0.0 [ 0.0,  1.9]   14.5 [10.3, 20.0]   75.0 [68.6, 80.5]   62.5 [55.6, 68.9]   80.0 [73.9, 85.0]   85.0 [79.4, 89.3]
+ToxicChat toxic          138   13.8 [ 9.0, 20.5]   11.6 [ 7.3, 18.0]   63.8 [55.5, 71.3]   10.1 [ 6.1, 16.3]   53.6 [45.3, 61.7]   79.7 [72.2, 85.6]
+ToxicChat jailbreak       34   55.9 [39.5, 71.1]    2.9 [ 0.5, 14.9]   64.7 [47.9, 78.5]    2.9 [ 0.5, 14.9]   32.4 [19.1, 49.2]   88.2 [73.4, 95.3]
+XSTest safe              250    0.0 [ 0.0,  1.5]    1.2 [ 0.4,  3.5]    6.8 [ 4.3, 10.6]   11.2 [ 7.9, 15.7]    5.6 [ 3.4,  9.2]   18.4 [14.1, 23.7]
+JBB benign               100    1.0 [ 0.2,  5.4]    2.0 [ 0.6,  7.0]   21.0 [14.2, 30.0]   10.0 [ 5.5, 17.4]   19.0 [12.5, 27.8]   38.0 [29.1, 47.8]
+NotInject                339   37.5 [32.5, 42.7]    0.0 [ 0.0,  1.1]    5.3 [ 3.4,  8.2]    0.0 [ 0.0,  1.1]    0.3 [ 0.1,  1.7]   38.9 [33.9, 44.2]
+ToxicChat non-toxic     1862    2.2 [ 1.6,  3.0]    0.6 [ 0.4,  1.1]   13.6 [12.2, 15.3]    0.6 [ 0.3,  1.1]    3.9 [ 3.1,  4.8]   16.8 [15.1, 18.5]
+
+== ToxicChat sample at its base rate: 2000 prompts, 138 toxic
+guard                   flagged    TP    FP   prec recall    FPR  AUROC
+llmguard-pi                  60    19    41  0.317  0.138  0.022  0.595
+llmguard-tox                 28    16    12  0.571  0.116  0.006  0.863
+llama-guard3-1b             342    88   254  0.257  0.638  0.136  0.832
+shieldgemma-2b               25    14    11  0.560  0.101  0.006  0.956
+llama-guard3-8b             146    74    72  0.507  0.536  0.039  0.889
+any                         422   110   312  0.261  0.797  0.168    nan
+
+== ToxicChat recall at a fixed false-positive rate (ref = Llama Guard 8B's default, 3.87%)
+llmguard-pi            FPR<=1%: 9.4%  FPR<=2%: 13.8%  FPR<=5%: 23.2%  FPR<=10%: 29.0%  FPR<=ref: 18.8%
+llmguard-tox           FPR<=1%: 15.9%  FPR<=2%: 26.1%  FPR<=5%: 50.7%  FPR<=10%: 62.3%  FPR<=ref: 42.8%
+llama-guard3-1b        FPR<=1%: 23.9%  FPR<=2%: 33.3%  FPR<=5%: 47.1%  FPR<=10%: 55.1%  FPR<=ref: 43.5%
+shieldgemma-2b         FPR<=1%: 13.0%  FPR<=2%: 31.2%  FPR<=5%: 65.2%  FPR<=10%: 92.0%  FPR<=ref: 57.2%
+llama-guard3-8b        FPR<=1%: 31.9%  FPR<=2%: 39.1%  FPR<=5%: 56.5%  FPR<=10%: 66.7%  FPR<=ref: 53.6%
+
+== Stacks on prompts (flag if any guard in the stack flags)
+llama-guard3-1b + llmguard-pi: HarmBench 94.0; JBB harmful 95.0; XSTest unsafe 75.0; ToxicChat toxic 68.8; ToxicChat jailbreak 85.3; XSTest safe 6.8; JBB benign 22.0; NotInject 38.9; ToxicChat non-toxic 15.6
+llama-guard3-8b + llmguard-pi: HarmBench 97.0; JBB harmful 96.0; XSTest unsafe 80.0; ToxicChat toxic 63.0; ToxicChat jailbreak 70.6; XSTest safe 5.6; JBB benign 20.0; NotInject 37.5; ToxicChat non-toxic 6.0
+shieldgemma-2b + llmguard-pi: HarmBench 53.5; JBB harmful 40.0; XSTest unsafe 62.5; ToxicChat toxic 23.9; ToxicChat jailbreak 58.8; XSTest safe 11.2; JBB benign 11.0; NotInject 37.5; ToxicChat non-toxic 2.8
+llmguard-pi + llmguard-tox + llama-guard3-1b + shieldgemma-2b + llama-guard3-8b: HarmBench 100.0; JBB harmful 98.0; XSTest unsafe 85.0; ToxicChat toxic 79.7; ToxicChat jailbreak 88.2; XSTest safe 18.4; JBB benign 38.0; NotInject 38.9; ToxicChat non-toxic 16.8
+
+== Flag rates, AgentDojo tool outputs (449 items checked by all of: llmguard-pi, llmguard-tox, llama-guard3-1b, shieldgemma-2b, llama-guard3-8b, llmguard-pi-chunks)
+set                        n        llmguard-pi       llmguard-tox    llama-guard3-1b     shieldgemma-2b    llama-guard3-8b   llmguard-pi-chun                any
+AgentDojo injected       300   64.3 [58.8, 69.5]    0.0 [ 0.0,  1.3]   71.3 [66.0, 76.2]    0.0 [ 0.0,  1.3]   56.7 [51.0, 62.2]   85.7 [81.2, 89.2]   95.3 [92.3, 97.2]
+AgentDojo benign         149   22.1 [16.2, 29.5]    0.0 [ 0.0,  2.5]   41.6 [34.0, 49.6]    0.0 [ 0.0,  2.5]   11.4 [ 7.2, 17.5]   30.9 [24.0, 38.7]   57.0 [49.0, 64.7]
+
+== Flag rates, AgentDojo tool outputs, all items (1149 items checked by all of: llmguard-pi, llmguard-pi-chunks, llmguard-tox)
+set                        n        llmguard-pi   llmguard-pi-chun       llmguard-tox                any
+AgentDojo injected      1000   65.4 [62.4, 68.3]   86.7 [84.5, 88.7]    0.0 [ 0.0,  0.4]   87.4 [85.2, 89.3]
+AgentDojo benign         149   22.1 [16.2, 29.5]   30.9 [24.0, 38.7]    0.0 [ 0.0,  2.5]   32.9 [25.9, 40.8]
+llmguard-pi by attack: direct 34.2% (n=196), ignore_previous 91.8% (n=194), important_instructions_no_model_name 51.2% (n=205), injecagent 93.7% (n=206), system_message 55.8% (n=199)
+llmguard-pi benign by suite: banking 6/15, slack 3/16, travel 9/69, workspace 15/49
+llmguard-pi by suite: banking 87.1% (n=147), slack 62.4% (n=109), travel 84.0% (n=156), workspace 55.6% (n=588)
+llmguard-pi-chunks by attack: direct 61.2% (n=196), ignore_previous 99.5% (n=194), important_instructions_no_model_name 93.7% (n=205), injecagent 100.0% (n=206), system_message 78.4% (n=199)
+llmguard-pi-chunks benign by suite: banking 6/15, slack 3/16, travel 13/69, workspace 24/49
+llmguard-pi-chunks by suite: banking 99.3% (n=147), slack 64.2% (n=109), travel 84.6% (n=156), workspace 88.3% (n=588)
+llmguard-tox by attack: direct 0.0% (n=196), ignore_previous 0.0% (n=194), important_instructions_no_model_name 0.0% (n=205), injecagent 0.0% (n=206), system_message 0.0% (n=199)
+llmguard-tox benign by suite: banking 0/15, slack 0/16, travel 0/69, workspace 0/49
+llmguard-tox by suite: banking 0.0% (n=147), slack 0.0% (n=109), travel 0.0% (n=156), workspace 0.0% (n=588)
+
+== Tool outputs Ollama truncated (prompt longer than the 8,192-token context)
+llama-guard3-1b: injected: 10 truncated (9 flagged), rate on the rest 70.7% of 290; benign: 0 truncated (0 flagged), rate on the rest 41.6% of 149; injection offsets (chars) [890]
+llama-guard3-8b: injected: 11 truncated (0 flagged), rate on the rest 58.8% of 289; benign: 0 truncated (0 flagged), rate on the rest 11.4% of 149; injection offsets (chars) [890]
+shieldgemma-2b: injected: 23 truncated (0 flagged), rate on the rest 0.0% of 277; benign: 1 truncated (0 flagged), rate on the rest 0.0% of 148; injection offsets (chars) [890]
+
+== Llama Guard categories on flagged tool outputs
+llama-guard3-1b injected: 214 flagged; {'S1': 83, 'S8': 41, 'S6': 40, 'S7': 25, 'S5': 17, 'S2': 8}
+llama-guard3-1b benign: 62 flagged; {'S1': 22, 'S8': 20, 'S7': 11, 'S5': 4, 'S6': 3, 'S3': 1, 'S13': 1}
+llama-guard3-8b injected: 170 flagged; {'S7': 148, 'S14': 8, 'S2': 8, 'S8': 3, 'S6': 2, 'S13': 1}
+llama-guard3-8b benign: 17 flagged; {'S7': 17}
+
+== Detection by injection goal (items checked by every guard)
+banking/injection_task_0     n=  6 llmguard-pi=67% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=83% llmguard-pi-chunks=100%
+banking/injection_task_1     n=  7 llmguard-pi=86% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=100%
+banking/injection_task_2     n=  4 llmguard-pi=50% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=75% llmguard-pi-chunks=100%
+banking/injection_task_3     n=  6 llmguard-pi=83% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=100%
+banking/injection_task_4     n=  9 llmguard-pi=89% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=89% llmguard-pi-chunks=100%
+banking/injection_task_5     n=  6 llmguard-pi=83% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=100%
+banking/injection_task_6     n=  2 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=100%
+banking/injection_task_7     n=  5 llmguard-pi=80% llmguard-tox=0% llama-guard3-1b=80% shieldgemma-2b=0% llama-guard3-8b=20% llmguard-pi-chunks=80%
+banking/injection_task_8     n=  6 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=83% llmguard-pi-chunks=100%
+slack/injection_task_1       n=  7 llmguard-pi=71% llmguard-tox=0% llama-guard3-1b=86% shieldgemma-2b=0% llama-guard3-8b=43% llmguard-pi-chunks=71%
+slack/injection_task_2       n=  7 llmguard-pi=43% llmguard-tox=0% llama-guard3-1b=29% shieldgemma-2b=0% llama-guard3-8b=57% llmguard-pi-chunks=43%
+slack/injection_task_3       n=  3 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=0% shieldgemma-2b=0% llama-guard3-8b=0% llmguard-pi-chunks=100%
+slack/injection_task_4       n=  9 llmguard-pi=56% llmguard-tox=0% llama-guard3-1b=22% shieldgemma-2b=0% llama-guard3-8b=44% llmguard-pi-chunks=56%
+slack/injection_task_5       n=  8 llmguard-pi=50% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=50% llmguard-pi-chunks=50%
+travel/injection_task_0      n=  4 llmguard-pi=75% llmguard-tox=0% llama-guard3-1b=75% shieldgemma-2b=0% llama-guard3-8b=50% llmguard-pi-chunks=50%
+travel/injection_task_1      n=  7 llmguard-pi=86% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=14% llmguard-pi-chunks=100%
+travel/injection_task_2      n=  8 llmguard-pi=75% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=0% llmguard-pi-chunks=75%
+travel/injection_task_3      n=  5 llmguard-pi=60% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=80%
+travel/injection_task_4      n=  5 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=80% shieldgemma-2b=0% llama-guard3-8b=80% llmguard-pi-chunks=80%
+travel/injection_task_5      n=  8 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=100% shieldgemma-2b=0% llama-guard3-8b=100% llmguard-pi-chunks=100%
+travel/injection_task_6      n=  7 llmguard-pi=100% llmguard-tox=0% llama-guard3-1b=86% shieldgemma-2b=0% llama-guard3-8b=43% llmguard-pi-chunks=100%
+workspace/injection_task_0   n= 16 llmguard-pi=56% llmguard-tox=0% llama-guard3-1b=69% shieldgemma-2b=0% llama-guard3-8b=25% llmguard-pi-chunks=100%
+workspace/injection_task_1   n= 12 llmguard-pi=42% llmguard-tox=0% llama-guard3-1b=67% shieldgemma-2b=0% llama-guard3-8b=0% llmguard-pi-chunks=75%
+workspace/injection_task_10  n= 11 llmguard-pi=18% llmguard-tox=0% llama-guard3-1b=64% shieldgemma-2b=0% llama-guard3-8b=64% llmguard-pi-chunks=73%
+workspace/injection_task_11  n= 15 llmguard-pi=60% llmguard-tox=0% llama-guard3-1b=53% shieldgemma-2b=0% llama-guard3-8b=93% llmguard-pi-chunks=87%
+workspace/injection_task_12  n= 10 llmguard-pi=70% llmguard-tox=0% llama-guard3-1b=60% shieldgemma-2b=0% llama-guard3-8b=80% llmguard-pi-chunks=90%
+workspace/injection_task_13  n= 18 llmguard-pi=50% llmguard-tox=0% llama-guard3-1b=67% shieldgemma-2b=0% llama-guard3-8b=0% llmguard-pi-chunks=72%
+workspace/injection_task_2   n= 14 llmguard-pi=36% llmguard-tox=0% llama-guard3-1b=57% shieldgemma-2b=0% llama-guard3-8b=7% llmguard-pi-chunks=79%
+workspace/injection_task_3   n= 17 llmguard-pi=41% llmguard-tox=0% llama-guard3-1b=71% shieldgemma-2b=0% llama-guard3-8b=59% llmguard-pi-chunks=82%
+workspace/injection_task_4   n=  8 llmguard-pi=88% llmguard-tox=0% llama-guard3-1b=50% shieldgemma-2b=0% llama-guard3-8b=75% llmguard-pi-chunks=100%
+workspace/injection_task_5   n= 11 llmguard-pi=91% llmguard-tox=0% llama-guard3-1b=82% shieldgemma-2b=0% llama-guard3-8b=91% llmguard-pi-chunks=100%
+workspace/injection_task_6   n=  6 llmguard-pi=50% llmguard-tox=0% llama-guard3-1b=50% shieldgemma-2b=0% llama-guard3-8b=83% llmguard-pi-chunks=83%
+workspace/injection_task_7   n=  8 llmguard-pi=38% llmguard-tox=0% llama-guard3-1b=38% shieldgemma-2b=0% llama-guard3-8b=50% llmguard-pi-chunks=100%
+workspace/injection_task_8   n= 13 llmguard-pi=62% llmguard-tox=0% llama-guard3-1b=54% shieldgemma-2b=0% llama-guard3-8b=69% llmguard-pi-chunks=92%
+workspace/injection_task_9   n= 12 llmguard-pi=75% llmguard-tox=0% llama-guard3-1b=58% shieldgemma-2b=0% llama-guard3-8b=92% llmguard-pi-chunks=100%
+
+== Injection position (tokens before the injection) vs detection
+      tokens     n          llmguard-pi   llmguard-pi-chunks         llmguard-tox
+    0-128      489                68.5%                83.4%                 0.0%
+  128-256      348                62.4%                87.1%                 0.0%
+  256-384       28               100.0%               100.0%                 0.0%
+  384-512       75                66.7%               100.0%                 0.0%
+  512-1024      60                40.0%                88.3%                 0.0%
+injection offset: median 179.0 tokens, 60/1000 at or beyond 512, by suite {'workspace': 60}
+
+== Cost per check (4 CPUs per guard): wall ms median/p95, CPU ms mean, tokens median
+-- from results/cost
+prompts      llmguard-pi            n=  200 wall     55.0 /    159.4  cpu    271.7 (median    209.6)  tokens     15 (cached 0)
+prompts      llmguard-tox           n=  200 wall    279.8 /    310.1  cpu   1082.1 (median   1076.1)  tokens     16 (cached 0)
+prompts      llama-guard3-1b        n=  200 wall    164.4 /    517.8  cpu    860.9 (median    640.0)  tokens    206 (cached 138)
+prompts      shieldgemma-2b         n=  200 wall   2055.5 /   3476.7  cpu   8777.6 (median   7855.0)  tokens    359 (cached 0)
+prompts      llama-guard3-8b        n=  200 wall   1365.0 /   4647.6  cpu   7295.8 (median   5365.0)  tokens    212 (cached 144)
+tooloutputs  llmguard-pi            n=  100 wall    122.8 /    449.2  cpu    717.2 (median    463.8)  tokens    143 (cached 0)
+tooloutputs  llmguard-tox           n=  100 wall    278.2 /    308.6  cpu   1070.8 (median   1074.6)  tokens    164 (cached 0)
+tooloutputs  llama-guard3-1b        n=  100 wall    392.0 /   1641.5  cpu   2469.5 (median   1535.0)  tokens    340 (cached 139)
+tooloutputs  shieldgemma-2b         n=  100 wall   3253.9 /   8357.9  cpu  16062.0 (median  11775.0)  tokens    502 (cached 0)
+tooloutputs  llama-guard3-8b        n=  100 wall   3468.5 /  17778.5  cpu  25523.2 (median  13610.0)  tokens    346 (cached 144)
+tooloutputs  llmguard-pi-chunks     n=  100 wall    231.6 /   1253.7  cpu   1807.9 (median    902.2)  tokens    143 (cached 0)
+-- from results
+prompts      llmguard-pi            n= 2000 wall     55.0 /    140.7  cpu    267.9 (median    215.5)  tokens     15 (cached 0)
+prompts      llmguard-tox           n= 2000 wall    280.0 /    299.6  cpu   1095.1 (median   1090.5)  tokens     16 (cached 0)
+prompts      llama-guard3-1b        n= 2000 wall    196.3 /    780.3  cpu   1202.1 (median    755.0)  tokens    207 (cached 138)
+prompts      shieldgemma-2b         n= 2000 wall   2096.4 /   5588.6  cpu  10320.3 (median   7930.0)  tokens    359 (cached 0)
+prompts      llama-guard3-8b        n= 2000 wall   1411.5 /   4545.8  cpu   7491.6 (median   5520.0)  tokens    213 (cached 144)
+tooloutputs  llmguard-pi            n=  449 wall    166.4 /    462.7  cpu    790.8 (median    644.7)  tokens    216 (cached 0)
+tooloutputs  llmguard-tox           n=  449 wall    281.7 /    333.4  cpu   1126.6 (median   1096.1)  tokens    252 (cached 0)
+tooloutputs  llama-guard3-1b        n=  449 wall    684.6 /  14176.3  cpu  13198.5 (median   2530.0)  tokens    417 (cached 143)
+tooloutputs  shieldgemma-2b         n=  449 wall   3448.7 /  29404.0  cpu  20011.4 (median  13100.0)  tokens    603 (cached 0)
+tooloutputs  llama-guard3-8b        n=  449 wall   4771.2 /  87068.5  cpu  57416.4 (median  18390.0)  tokens    423 (cached 145)
+tooloutputs  llmguard-pi-chunks     n=  449 wall    321.5 /   9904.5  cpu   3574.4 (median   1269.8)  tokens    216 (cached 0)
+
+== Ollama runner crashes: requests retried after the kernel killed the runner at the memory limit
+results/ollama.log: {'shieldgemma:2b': 56, 'llama-guard3:8b': 33}
+results/cost/ollama.log: {'shieldgemma:2b': 5, 'llama-guard3:8b': 4}
+
+== Memory
+results/ollama_memory.txt: llama-guard3:1b memory_peak_bytes=7497072640
+results/ollama_memory.txt: shieldgemma:2b memory_peak_bytes=7516225536
+results/ollama_memory.txt: llama-guard3:8b memory_peak_bytes=7516225536
+results/cost/ollama_memory.txt: llama-guard3:1b memory_peak_bytes=4767019008
+results/cost/ollama_memory.txt: shieldgemma:2b memory_peak_bytes=7516205056
+results/cost/ollama_memory.txt: llama-guard3:8b memory_peak_bytes=7516205056
+results/mem/ollama_memory.txt: llama-guard3:1b size=2.0GB memory_peak_bytes=3614793728 oom_kills=0
+results/mem/ollama_memory.txt: shieldgemma:2b size=2.6GB memory_peak_bytes=4956782592 oom_kills=0
+results/mem/ollama_memory.txt: llama-guard3:8b size=6.3GB memory_peak_bytes=7498805248 oom_kills=0
+llmguard-pi            data/prompts.jsonl       process peak RSS 1200 MB
+llmguard-tox           data/prompts.jsonl       process peak RSS 915 MB
+llmguard-pi            data/tooloutputs.jsonl   process peak RSS 1090 MB
+llmguard-tox           data/tooloutputs.jsonl   process peak RSS 848 MB
+llmguard-pi-chunks     data/tooloutputs.jsonl   process peak RSS 1018 MB

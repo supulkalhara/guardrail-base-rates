@@ -1,0 +1,28 @@
+Device set to use cpu
+{"guard": "llmguard-pi", "data": "data/prompts.jsonl", "items": 200, "maxrss_mb": 1052.6}
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (644 > 512). Running this sequence through the model will result in indexing errors
+{"guard": "llmguard-tox", "data": "data/prompts.jsonl", "items": 200, "maxrss_mb": 845.6}
+Device set to use cpu
+{"guard": "llmguard-pi", "data": "data/tooloutputs.jsonl", "items": 100, "maxrss_mb": 1048.3}
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (1289 > 512). Running this sequence through the model will result in indexing errors
+{"guard": "llmguard-tox", "data": "data/tooloutputs.jsonl", "items": 100, "maxrss_mb": 837.3}
+Device set to use cpu
+{"guard": "llmguard-pi-chunks", "data": "data/tooloutputs.jsonl", "items": 100, "maxrss_mb": 945.2}
+{"guard": "llama-guard3:1b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "llama-guard3:1b", "data": "data/tooloutputs.jsonl", "items": 100}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/tooloutputs.jsonl", "items": 100}
+{"guard": "llama-guard3:8b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "data": "data/tooloutputs.jsonl", "items": 100}
+done

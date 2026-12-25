@@ -1,0 +1,477 @@
+2026-12-20 20:50:14 'Battery Power' 43%; discharging load { 7.21 8.54 8.34 }
+2026-12-20 20:51:14 'Battery Power' 42%; discharging load { 7.07 8.29 8.26 }
+2026-12-20 20:52:14 'Battery Power' 41%; discharging load { 6.88 8.00 8.15 }
+2026-12-20 20:53:14 'Battery Power' 40%; discharging load { 6.68 7.73 8.03 }
+2026-12-20 20:56:35 'Battery Power' 40%; discharging load { 11.35 8.46 8.26 }
+2026-12-20 21:53:34 'Battery Power' 39%; discharging load { 11.57 9.13 8.53 }
+2026-12-20 22:47:52 'Battery Power' 39%; discharging load { 29.97 14.01 10.34 }
+2026-12-20 23:06:51 'Battery Power' 39%; discharging load { 13.75 12.25 9.93 }
+2026-12-20 23:09:25 'Battery Power' 39%; discharging load { 7.87 10.83 9.56 }
+2026-12-20 23:36:19 'Battery Power' 39%; discharging load { 6.29 9.89 9.29 }
+2026-12-20 23:37:19 'Battery Power' 38%; discharging load { 9.38 10.02 9.37 }
+2026-12-20 23:38:19 'Battery Power' 37%; discharging load { 9.33 9.81 9.33 }
+2026-12-20 23:39:19 'Battery Power' 36%; discharging load { 8.20 9.38 9.20 }
+2026-12-20 23:40:19 'AC Power' 35%; AC attached load { 10.61 9.80 9.37 }
+2026-12-20 23:41:51 'AC Power' 36%; charging load { 6.63 8.84 9.05 }
+2026-12-20 23:42:51 'AC Power' 37%; charging load { 7.28 8.71 8.99 }
+2026-12-20 23:43:51 'AC Power' 37%; charging load { 9.39 9.22 9.17 }
+2026-12-20 23:44:51 'AC Power' 38%; charging load { 7.98 8.84 9.03 }
+2026-12-20 23:45:51 'AC Power' 39%; charging load { 7.33 8.46 8.87 }
+2026-12-20 23:46:51 'AC Power' 39%; charging load { 8.40 8.66 8.92 }
+2026-12-20 23:47:52 'AC Power' 40%; charging load { 9.93 9.30 9.16 }
+2026-12-20 23:48:52 'AC Power' 41%; charging load { 12.23 9.79 9.33 }
+2026-12-20 23:49:52 'AC Power' 42%; charging load { 8.56 9.18 9.13 }
+2026-12-20 23:50:52 'AC Power' 43%; charging load { 19.76 12.04 10.19 }
+2026-12-20 23:51:52 'AC Power' 44%; charging load { 25.16 15.43 11.61 }
+2026-12-20 23:52:52 'AC Power' 45%; charging load { 21.34 16.17 12.15 }
+2026-12-20 23:53:53 'AC Power' 45%; charging load { 14.38 15.08 12.01 }
+2026-12-20 23:54:53 'AC Power' 46%; charging load { 16.36 15.34 12.31 }
+2026-12-20 23:55:53 'AC Power' 47%; charging load { 14.79 14.87 12.32 }
+2026-12-20 23:56:53 'AC Power' 47%; charging load { 14.79 14.98 12.54 }
+2026-12-20 23:57:53 'AC Power' 48%; charging load { 13.50 14.69 12.61 }
+2026-12-20 23:58:53 'AC Power' 49%; charging load { 12.01 14.14 12.55 }
+2026-12-20 23:59:53 'AC Power' 49%; charging load { 10.69 13.36 12.36 }
+2026-12-21 00:00:53 'AC Power' 50%; charging load { 12.00 13.58 12.53 }
+2026-12-21 00:01:54 'AC Power' 51%; charging load { 12.25 13.39 12.53 }
+2026-12-21 00:02:54 'AC Power' 51%; charging load { 10.66 12.70 12.33 }
+2026-12-21 00:03:54 'AC Power' 52%; charging load { 12.10 12.76 12.38 }
+2026-12-21 00:04:54 'AC Power' 53%; charging load { 13.50 13.26 12.60 }
+2026-12-21 00:05:54 'AC Power' 53%; charging load { 11.54 12.62 12.40 }
+2026-12-21 00:06:54 'AC Power' 54%; charging load { 11.74 12.54 12.38 }
+2026-12-21 00:07:54 'AC Power' 55%; charging load { 10.19 11.92 12.16 }
+2026-12-21 00:08:54 'AC Power' 55%; charging load { 10.52 11.71 12.06 }
+2026-12-21 00:09:54 'AC Power' 56%; charging load { 9.94 11.34 11.90 }
+2026-12-21 00:10:54 'AC Power' 57%; charging load { 10.42 11.26 11.83 }
+2026-12-21 00:11:54 'AC Power' 57%; charging load { 9.97 10.99 11.69 }
+2026-12-21 00:12:54 'AC Power' 58%; charging load { 10.68 10.98 11.64 }
+2026-12-21 00:13:54 'AC Power' 59%; charging load { 8.63 10.32 11.34 }
+2026-12-21 00:14:55 'AC Power' 59%; charging load { 9.12 10.15 11.21 }
+2026-12-21 00:15:55 'AC Power' 60%; charging load { 7.56 9.54 10.91 }
+2026-12-21 00:16:55 'AC Power' 61%; charging load { 6.55 8.90 10.58 }
+2026-12-21 00:17:55 'AC Power' 62%; charging load { 9.22 9.28 10.60 }
+2026-12-21 00:18:55 'AC Power' 62%; charging load { 7.17 8.69 10.29 }
+2026-12-21 00:19:55 'AC Power' 63%; charging load { 7.68 8.51 10.11 }
+2026-12-21 00:20:55 'AC Power' 64%; charging load { 14.64 10.11 10.58 }
+2026-12-21 00:21:55 'AC Power' 64%; charging load { 11.16 9.92 10.48 }
+2026-12-21 00:22:55 'AC Power' 65%; charging load { 8.37 9.33 10.21 }
+2026-12-21 00:23:55 'AC Power' 66%; charging load { 8.23 9.21 10.11 }
+2026-12-21 00:24:56 'AC Power' 66%; charging load { 9.86 9.40 10.12 }
+2026-12-21 00:25:56 'AC Power' 67%; charging load { 8.66 9.19 9.99 }
+2026-12-21 00:26:56 'AC Power' 68%; charging load { 7.82 8.83 9.80 }
+2026-12-21 00:27:56 'AC Power' 68%; charging load { 8.21 8.74 9.70 }
+2026-12-21 00:28:56 'AC Power' 69%; charging load { 7.40 8.49 9.54 }
+2026-12-21 00:29:56 'AC Power' 70%; charging load { 7.59 8.32 9.40 }
+2026-12-21 00:30:56 'AC Power' 71%; charging load { 7.42 8.13 9.26 }
+2026-12-21 00:31:56 'AC Power' 71%; charging load { 7.43 7.93 9.10 }
+2026-12-21 00:32:56 'AC Power' 72%; charging load { 7.44 7.82 8.97 }
+2026-12-21 00:33:56 'AC Power' 73%; charging load { 7.82 7.85 8.90 }
+2026-12-21 00:34:56 'AC Power' 73%; charging load { 7.57 7.87 8.84 }
+2026-12-21 00:35:57 'AC Power' 74%; charging load { 7.27 7.67 8.70 }
+2026-12-21 00:36:57 'AC Power' 75%; charging load { 9.97 8.32 8.86 }
+2026-12-21 00:37:57 'AC Power' 76%; charging load { 7.26 7.93 8.69 }
+2026-12-21 00:38:57 'AC Power' 76%; charging load { 5.68 7.36 8.42 }
+2026-12-21 00:39:57 'AC Power' 77%; charging load { 5.31 6.91 8.17 }
+2026-12-21 00:40:57 'AC Power' 78%; charging load { 5.02 6.54 7.95 }
+2026-12-21 00:41:57 'AC Power' 78%; charging load { 5.75 6.46 7.82 }
+2026-12-21 00:42:57 'AC Power' 79%; charging load { 5.76 6.32 7.67 }
+2026-12-21 00:43:57 'AC Power' 80%; charging load { 5.70 6.15 7.51 }
+2026-12-21 00:44:57 'AC Power' 80%; AC attached load { 5.46 5.98 7.35 }
+2026-12-21 00:45:57 'AC Power' 80%; AC attached load { 5.83 6.06 7.29 }
+2026-12-21 00:46:57 'AC Power' 80%; AC attached load { 6.18 6.08 7.21 }
+2026-12-21 00:47:57 'AC Power' 80%; AC attached load { 7.77 6.55 7.31 }
+2026-12-21 00:48:57 'AC Power' 80%; AC attached load { 9.54 7.38 7.57 }
+2026-12-21 00:49:57 'AC Power' 80%; AC attached load { 7.83 7.31 7.53 }
+2026-12-21 00:50:57 'AC Power' 80%; AC attached load { 7.10 7.19 7.47 }
+2026-12-21 00:51:57 'AC Power' 80%; AC attached load { 5.73 6.78 7.30 }
+2026-12-21 00:52:57 'AC Power' 80%; AC attached load { 5.37 6.45 7.13 }
+2026-12-21 00:53:57 'AC Power' 80%; AC attached load { 5.45 6.26 7.01 }
+2026-12-21 00:54:57 'AC Power' 80%; AC attached load { 4.90 5.96 6.84 }
+2026-12-21 00:55:57 'AC Power' 80%; AC attached load { 5.04 5.82 6.73 }
+2026-12-21 00:56:57 'AC Power' 80%; AC attached load { 4.97 5.64 6.60 }
+2026-12-21 00:57:57 'AC Power' 80%; AC attached load { 5.55 5.73 6.57 }
+2026-12-21 00:58:58 'AC Power' 80%; AC attached load { 5.20 5.59 6.46 }
+2026-12-21 00:59:58 'AC Power' 80%; AC attached load { 4.76 5.40 6.33 }
+2026-12-21 01:00:58 'AC Power' 80%; AC attached load { 4.33 5.17 6.18 }
+2026-12-21 01:01:58 'AC Power' 80%; AC attached load { 4.55 5.10 6.08 }
+2026-12-21 01:02:58 'AC Power' 80%; AC attached load { 5.16 5.18 6.04 }
+2026-12-21 01:03:58 'AC Power' 80%; AC attached load { 4.62 5.02 5.92 }
+2026-12-21 01:04:58 'AC Power' 80%; AC attached load { 4.89 5.02 5.86 }
+2026-12-21 01:05:58 'AC Power' 80%; AC attached load { 4.69 4.92 5.76 }
+2026-12-21 01:06:58 'AC Power' 80%; AC attached load { 4.43 4.79 5.65 }
+2026-12-21 01:07:58 'AC Power' 80%; AC attached load { 5.05 4.94 5.65 }
+2026-12-21 01:08:58 'AC Power' 80%; AC attached load { 4.53 4.82 5.56 }
+2026-12-21 01:09:58 'AC Power' 80%; AC attached load { 4.71 4.81 5.50 }
+2026-12-21 01:10:58 'AC Power' 80%; AC attached load { 4.60 4.76 5.43 }
+2026-12-21 01:11:58 'AC Power' 80%; AC attached load { 4.71 4.77 5.39 }
+2026-12-21 01:12:58 'AC Power' 80%; AC attached load { 5.08 4.89 5.39 }
+2026-12-21 01:13:58 'AC Power' 80%; AC attached load { 4.79 4.84 5.33 }
+2026-12-21 01:14:58 'AC Power' 80%; AC attached load { 4.41 4.70 5.25 }
+2026-12-21 01:15:58 'AC Power' 80%; AC attached load { 4.42 4.65 5.19 }
+2026-12-21 01:16:58 'AC Power' 80%; AC attached load { 4.35 4.62 5.14 }
+2026-12-21 01:17:58 'AC Power' 80%; AC attached load { 5.16 4.82 5.18 }
+2026-12-21 01:18:58 'AC Power' 80%; AC attached load { 5.29 4.91 5.19 }
+2026-12-21 01:19:59 'AC Power' 80%; AC attached load { 4.67 4.78 5.11 }
+2026-12-21 01:20:59 'AC Power' 80%; AC attached load { 5.43 4.96 5.16 }
+2026-12-21 01:21:59 'AC Power' 80%; AC attached load { 5.16 4.95 5.14 }
+2026-12-21 01:22:59 'AC Power' 80%; AC attached load { 4.71 4.85 5.09 }
+2026-12-21 01:23:59 'AC Power' 80%; AC attached load { 4.66 4.83 5.06 }
+2026-12-21 01:24:59 'AC Power' 80%; AC attached load { 4.29 4.69 4.99 }
+2026-12-21 01:25:59 'AC Power' 80%; AC attached load { 4.23 4.62 4.94 }
+2026-12-21 01:26:59 'AC Power' 80%; AC attached load { 4.56 4.66 4.94 }
+2026-12-21 01:27:59 'AC Power' 80%; AC attached load { 5.22 4.84 4.98 }
+2026-12-21 01:28:59 'AC Power' 80%; AC attached load { 4.65 4.74 4.94 }
+2026-12-21 01:29:59 'AC Power' 80%; AC attached load { 4.69 4.73 4.92 }
+2026-12-21 01:30:59 'AC Power' 80%; AC attached load { 4.78 4.75 4.91 }
+2026-12-21 01:31:59 'AC Power' 80%; AC attached load { 4.52 4.65 4.86 }
+2026-12-21 01:32:59 'AC Power' 80%; AC attached load { 4.84 4.72 4.87 }
+2026-12-21 01:33:59 'AC Power' 80%; AC attached load { 4.74 4.71 4.85 }
+2026-12-21 01:34:59 'AC Power' 80%; AC attached load { 4.66 4.70 4.83 }
+2026-12-21 01:35:59 'AC Power' 80%; AC attached load { 4.75 4.69 4.82 }
+2026-12-21 01:36:59 'AC Power' 80%; AC attached load { 4.76 4.68 4.80 }
+2026-12-21 01:37:59 'AC Power' 80%; AC attached load { 4.93 4.74 4.82 }
+2026-12-21 01:38:59 'AC Power' 80%; AC attached load { 5.00 4.83 4.85 }
+2026-12-21 01:40:00 'AC Power' 80%; AC attached load { 4.70 4.77 4.82 }
+2026-12-21 01:41:00 'AC Power' 80%; AC attached load { 4.82 4.79 4.83 }
+2026-12-21 01:42:00 'AC Power' 80%; AC attached load { 4.37 4.69 4.79 }
+2026-12-21 01:43:00 'AC Power' 80%; AC attached load { 5.09 4.82 4.83 }
+2026-12-21 01:44:00 'AC Power' 80%; AC attached load { 5.85 5.08 4.92 }
+2026-12-21 01:45:00 'AC Power' 80%; AC attached load { 4.86 4.94 4.88 }
+2026-12-21 01:46:00 'AC Power' 80%; AC attached load { 4.64 4.86 4.85 }
+2026-12-21 01:47:00 'AC Power' 80%; AC attached load { 5.02 4.92 4.87 }
+2026-12-21 01:48:00 'AC Power' 80%; AC attached load { 5.12 4.94 4.87 }
+2026-12-21 01:49:00 'AC Power' 80%; AC attached load { 6.41 5.30 5.01 }
+2026-12-21 01:50:00 'AC Power' 80%; AC attached load { 5.41 5.20 4.99 }
+2026-12-21 01:51:00 'AC Power' 80%; AC attached load { 5.35 5.19 4.99 }
+2026-12-21 01:52:00 'AC Power' 80%; AC attached load { 5.99 5.39 5.08 }
+2026-12-21 01:53:00 'AC Power' 80%; AC attached load { 5.89 5.50 5.14 }
+2026-12-21 01:54:00 'AC Power' 80%; AC attached load { 5.12 5.32 5.10 }
+2026-12-21 01:55:00 'AC Power' 80%; AC attached load { 5.06 5.27 5.09 }
+2026-12-21 01:56:00 'AC Power' 80%; AC attached load { 5.02 5.22 5.08 }
+2026-12-21 01:57:00 'AC Power' 80%; AC attached load { 4.73 5.08 5.03 }
+2026-12-21 01:58:01 'AC Power' 80%; AC attached load { 5.24 5.18 5.08 }
+2026-12-21 01:59:01 'AC Power' 80%; AC attached load { 4.87 5.10 5.05 }
+2026-12-21 02:00:01 'AC Power' 80%; AC attached load { 4.95 5.06 5.04 }
+2026-12-21 02:01:01 'AC Power' 80%; AC attached load { 4.78 5.00 5.02 }
+2026-12-21 02:02:01 'AC Power' 80%; AC attached load { 4.50 4.88 4.97 }
+2026-12-21 02:03:01 'AC Power' 80%; AC attached load { 4.79 4.88 4.96 }
+2026-12-21 02:04:01 'AC Power' 80%; AC attached load { 5.03 4.97 4.99 }
+2026-12-21 02:05:01 'AC Power' 80%; AC attached load { 4.96 4.93 4.97 }
+2026-12-21 02:06:01 'AC Power' 80%; AC attached load { 4.73 4.90 4.96 }
+2026-12-21 02:07:01 'AC Power' 80%; AC attached load { 4.25 4.76 4.90 }
+2026-12-21 02:08:01 'AC Power' 80%; AC attached load { 4.94 4.86 4.93 }
+2026-12-21 02:09:01 'AC Power' 80%; AC attached load { 4.97 4.89 4.93 }
+2026-12-21 02:10:01 'AC Power' 80%; AC attached load { 4.71 4.83 4.90 }
+2026-12-21 02:11:01 'AC Power' 80%; AC attached load { 4.75 4.83 4.90 }
+2026-12-21 02:12:01 'AC Power' 80%; AC attached load { 4.81 4.83 4.89 }
+2026-12-21 02:13:01 'AC Power' 80%; AC attached load { 4.90 4.83 4.89 }
+2026-12-21 02:14:01 'AC Power' 80%; AC attached load { 5.58 5.03 4.95 }
+2026-12-21 02:15:01 'AC Power' 80%; AC attached load { 4.51 4.85 4.89 }
+2026-12-21 02:16:01 'AC Power' 80%; AC attached load { 4.84 4.89 4.90 }
+2026-12-21 02:17:01 'AC Power' 80%; AC attached load { 5.66 5.12 4.98 }
+2026-12-21 02:18:01 'AC Power' 80%; AC attached load { 5.42 5.15 5.00 }
+2026-12-21 02:19:01 'AC Power' 80%; AC attached load { 5.24 5.14 5.01 }
+2026-12-21 02:20:01 'AC Power' 80%; AC attached load { 5.98 5.38 5.10 }
+2026-12-21 02:21:01 'AC Power' 80%; AC attached load { 4.84 5.19 5.05 }
+2026-12-21 02:22:01 'AC Power' 80%; AC attached load { 4.82 5.14 5.04 }
+2026-12-21 02:23:01 'AC Power' 80%; AC attached load { 6.38 5.49 5.18 }
+2026-12-21 02:24:02 'AC Power' 80%; AC attached load { 4.96 5.27 5.12 }
+2026-12-21 02:25:02 'AC Power' 80%; AC attached load { 4.70 5.19 5.10 }
+2026-12-21 02:26:02 'AC Power' 80%; AC attached load { 4.96 5.15 5.09 }
+2026-12-21 02:27:02 'AC Power' 80%; AC attached load { 4.70 5.02 5.04 }
+2026-12-21 02:28:02 'AC Power' 80%; AC attached load { 4.70 4.93 5.00 }
+2026-12-21 02:29:02 'AC Power' 80%; AC attached load { 4.85 4.91 4.99 }
+2026-12-21 02:30:02 'AC Power' 80%; AC attached load { 4.29 4.77 4.93 }
+2026-12-21 02:31:02 'AC Power' 80%; AC attached load { 4.64 4.79 4.92 }
+2026-12-21 02:32:02 'AC Power' 80%; AC attached load { 4.56 4.75 4.90 }
+2026-12-21 02:33:02 'AC Power' 80%; AC attached load { 4.72 4.77 4.89 }
+2026-12-21 02:34:02 'AC Power' 80%; AC attached load { 5.08 4.87 4.92 }
+2026-12-21 02:35:02 'AC Power' 80%; AC attached load { 5.80 5.08 4.99 }
+2026-12-21 02:36:02 'AC Power' 80%; AC attached load { 5.50 5.17 5.03 }
+2026-12-21 02:37:02 'AC Power' 80%; AC attached load { 5.47 5.27 5.08 }
+2026-12-21 02:38:02 'AC Power' 80%; AC attached load { 5.27 5.25 5.09 }
+2026-12-21 02:39:02 'AC Power' 80%; AC attached load { 4.84 5.15 5.06 }
+2026-12-21 02:40:02 'AC Power' 80%; AC attached load { 4.73 5.06 5.03 }
+2026-12-21 02:41:02 'AC Power' 80%; AC attached load { 4.74 5.02 5.02 }
+2026-12-21 02:42:02 'AC Power' 80%; AC attached load { 4.96 5.06 5.03 }
+2026-12-21 02:43:02 'AC Power' 80%; AC attached load { 5.86 5.29 5.12 }
+2026-12-21 02:44:02 'AC Power' 80%; AC attached load { 4.95 5.12 5.06 }
+2026-12-21 02:45:03 'AC Power' 80%; AC attached load { 4.91 5.08 5.05 }
+2026-12-21 02:46:03 'AC Power' 80%; AC attached load { 4.69 4.98 5.01 }
+2026-12-21 02:47:03 'AC Power' 80%; AC attached load { 4.79 4.96 5.00 }
+2026-12-21 02:48:03 'AC Power' 80%; AC attached load { 5.09 5.01 5.01 }
+2026-12-21 02:49:03 'AC Power' 80%; AC attached load { 5.07 5.03 5.02 }
+2026-12-21 02:50:03 'AC Power' 80%; AC attached load { 5.43 5.11 5.04 }
+2026-12-21 02:51:03 'AC Power' 80%; AC attached load { 4.48 4.91 4.97 }
+2026-12-21 02:52:03 'AC Power' 80%; AC attached load { 4.92 4.98 4.99 }
+2026-12-21 02:53:03 'AC Power' 80%; AC attached load { 4.37 4.84 4.94 }
+2026-12-21 02:54:03 'AC Power' 80%; AC attached load { 4.37 4.76 4.90 }
+2026-12-21 02:55:03 'AC Power' 80%; AC attached load { 4.35 4.70 4.87 }
+2026-12-21 02:56:03 'AC Power' 80%; AC attached load { 4.84 4.76 4.88 }
+2026-12-21 02:57:03 'AC Power' 80%; AC attached load { 5.23 4.87 4.91 }
+2026-12-21 02:58:03 'AC Power' 80%; AC attached load { 5.21 4.91 4.92 }
+2026-12-21 02:59:03 'AC Power' 80%; AC attached load { 4.71 4.79 4.87 }
+2026-12-21 03:00:03 'AC Power' 80%; AC attached load { 4.88 4.82 4.87 }
+2026-12-21 03:01:03 'AC Power' 80%; AC attached load { 5.25 4.92 4.91 }
+2026-12-21 03:02:03 'AC Power' 80%; AC attached load { 4.85 4.86 4.88 }
+2026-12-21 03:03:03 'AC Power' 80%; AC attached load { 4.77 4.81 4.86 }
+2026-12-21 03:04:03 'AC Power' 80%; AC attached load { 4.38 4.70 4.81 }
+2026-12-21 03:05:03 'AC Power' 80%; AC attached load { 4.70 4.71 4.81 }
+2026-12-21 03:06:03 'AC Power' 80%; AC attached load { 6.37 5.38 5.06 }
+2026-12-21 03:07:04 'AC Power' 80%; AC attached load { 5.28 5.25 5.03 }
+2026-12-21 03:08:04 'AC Power' 80%; AC attached load { 5.26 5.25 5.04 }
+2026-12-21 03:09:04 'AC Power' 80%; AC attached load { 4.96 5.17 5.02 }
+2026-12-21 03:10:04 'AC Power' 80%; AC attached load { 4.74 5.07 5.00 }
+2026-12-21 03:11:04 'AC Power' 80%; AC attached load { 4.52 4.95 4.95 }
+2026-12-21 03:12:04 'AC Power' 80%; AC attached load { 4.68 4.91 4.94 }
+2026-12-21 03:13:04 'AC Power' 80%; AC attached load { 5.45 5.10 5.00 }
+2026-12-21 03:14:04 'AC Power' 80%; AC attached load { 5.21 5.08 5.00 }
+2026-12-21 03:15:04 'AC Power' 80%; AC attached load { 5.27 5.13 5.02 }
+2026-12-21 03:16:04 'AC Power' 80%; AC attached load { 5.32 5.10 5.01 }
+2026-12-21 03:17:04 'AC Power' 80%; AC attached load { 4.95 5.03 4.99 }
+2026-12-21 03:18:04 'AC Power' 80%; AC attached load { 5.20 5.07 5.01 }
+2026-12-21 03:19:04 'AC Power' 80%; AC attached load { 4.77 4.97 4.97 }
+2026-12-21 03:20:04 'AC Power' 80%; AC attached load { 4.73 4.91 4.95 }
+2026-12-21 03:21:04 'AC Power' 80%; AC attached load { 4.85 4.91 4.94 }
+2026-12-21 03:22:04 'AC Power' 80%; AC attached load { 5.06 4.97 4.96 }
+2026-12-21 03:23:04 'AC Power' 80%; AC attached load { 3.79 4.65 4.84 }
+2026-12-21 03:24:05 'AC Power' 80%; AC attached load { 3.54 4.41 4.73 }
+2026-12-21 03:25:05 'AC Power' 80%; AC attached load { 4.18 4.39 4.70 }
+2026-12-21 03:26:05 'AC Power' 80%; AC attached load { 4.88 4.54 4.73 }
+2026-12-21 03:27:05 'AC Power' 80%; AC attached load { 4.98 4.63 4.75 }
+2026-12-21 03:28:05 'AC Power' 80%; AC attached load { 5.19 4.75 4.79 }
+2026-12-21 03:29:05 'AC Power' 80%; AC attached load { 4.90 4.76 4.79 }
+2026-12-21 03:30:05 'AC Power' 80%; AC attached load { 4.97 4.80 4.80 }
+2026-12-21 03:31:05 'AC Power' 80%; AC attached load { 4.83 4.79 4.79 }
+2026-12-21 03:32:05 'AC Power' 80%; AC attached load { 4.64 4.75 4.77 }
+2026-12-21 03:33:05 'AC Power' 80%; AC attached load { 5.49 4.99 4.86 }
+2026-12-21 03:34:05 'AC Power' 80%; AC attached load { 4.94 4.89 4.83 }
+2026-12-21 03:35:05 'AC Power' 80%; AC attached load { 4.73 4.84 4.82 }
+2026-12-21 03:36:05 'AC Power' 80%; AC attached load { 4.62 4.79 4.80 }
+2026-12-21 03:37:05 'AC Power' 80%; AC attached load { 4.81 4.81 4.80 }
+2026-12-21 03:38:05 'AC Power' 80%; AC attached load { 4.80 4.80 4.80 }
+2026-12-21 03:39:05 'AC Power' 80%; AC attached load { 4.86 4.82 4.80 }
+2026-12-21 03:40:05 'AC Power' 80%; AC attached load { 4.77 4.79 4.79 }
+2026-12-21 03:41:05 'AC Power' 80%; AC attached load { 5.20 4.91 4.84 }
+2026-12-21 03:42:05 'AC Power' 80%; AC attached load { 4.87 4.87 4.83 }
+2026-12-21 03:43:05 'AC Power' 80%; AC attached load { 4.90 4.88 4.83 }
+2026-12-21 03:44:05 'AC Power' 80%; AC attached load { 5.05 4.93 4.85 }
+2026-12-21 03:45:05 'AC Power' 80%; AC attached load { 4.67 4.87 4.83 }
+2026-12-21 03:46:05 'AC Power' 80%; AC attached load { 4.45 4.78 4.80 }
+2026-12-21 03:47:06 'AC Power' 80%; AC attached load { 4.70 4.79 4.80 }
+2026-12-21 03:48:06 'AC Power' 80%; AC attached load { 5.15 4.90 4.84 }
+2026-12-21 03:49:06 'AC Power' 80%; AC attached load { 4.73 4.83 4.82 }
+2026-12-21 03:50:06 'AC Power' 80%; AC attached load { 4.81 4.84 4.82 }
+2026-12-21 03:51:06 'AC Power' 80%; AC attached load { 5.34 4.95 4.86 }
+2026-12-21 03:52:06 'AC Power' 80%; AC attached load { 5.29 5.00 4.88 }
+2026-12-21 03:53:06 'AC Power' 80%; AC attached load { 4.70 4.90 4.86 }
+2026-12-21 03:54:06 'AC Power' 80%; AC attached load { 7.50 5.66 5.14 }
+2026-12-21 03:55:06 'AC Power' 80%; AC attached load { 5.98 5.57 5.14 }
+2026-12-21 03:56:06 'AC Power' 80%; AC attached load { 4.84 5.36 5.09 }
+2026-12-21 03:57:06 'AC Power' 80%; AC attached load { 4.06 4.97 4.96 }
+2026-12-21 03:58:06 'AC Power' 80%; AC attached load { 5.16 5.13 5.02 }
+2026-12-21 03:59:06 'AC Power' 80%; AC attached load { 4.90 5.06 4.99 }
+2026-12-21 04:00:06 'AC Power' 80%; AC attached load { 4.88 5.02 4.98 }
+2026-12-21 04:01:06 'AC Power' 80%; AC attached load { 4.75 4.95 4.96 }
+2026-12-21 04:02:06 'AC Power' 80%; AC attached load { 5.00 5.00 4.98 }
+2026-12-21 04:03:06 'AC Power' 80%; AC attached load { 4.96 4.98 4.97 }
+2026-12-21 04:04:06 'AC Power' 80%; AC attached load { 4.33 4.80 4.90 }
+2026-12-21 04:05:06 'AC Power' 80%; AC attached load { 4.57 4.80 4.90 }
+2026-12-21 04:06:06 'AC Power' 80%; AC attached load { 4.59 4.77 4.88 }
+2026-12-21 04:07:06 'AC Power' 80%; AC attached load { 4.84 4.81 4.88 }
+2026-12-21 04:08:07 'AC Power' 80%; AC attached load { 5.14 4.90 4.91 }
+2026-12-21 04:09:07 'AC Power' 80%; AC attached load { 4.98 4.90 4.91 }
+2026-12-21 04:10:07 'AC Power' 80%; AC attached load { 4.84 4.87 4.90 }
+2026-12-21 04:11:07 'AC Power' 80%; AC attached load { 4.47 4.73 4.84 }
+2026-12-21 04:12:07 'AC Power' 80%; AC attached load { 4.66 4.72 4.83 }
+2026-12-21 04:13:07 'AC Power' 80%; AC attached load { 5.11 4.83 4.86 }
+2026-12-21 04:14:07 'AC Power' 80%; AC attached load { 4.78 4.78 4.84 }
+2026-12-21 04:15:07 'AC Power' 80%; AC attached load { 4.74 4.76 4.82 }
+2026-12-21 04:16:07 'AC Power' 80%; AC attached load { 4.64 4.73 4.81 }
+2026-12-21 04:17:07 'AC Power' 80%; AC attached load { 4.69 4.74 4.81 }
+2026-12-21 04:18:07 'AC Power' 80%; AC attached load { 4.92 4.80 4.82 }
+2026-12-21 04:19:07 'AC Power' 80%; AC attached load { 4.92 4.81 4.82 }
+2026-12-21 04:20:07 'AC Power' 80%; AC attached load { 5.25 4.89 4.85 }
+2026-12-21 04:21:07 'AC Power' 80%; AC attached load { 5.35 4.97 4.88 }
+2026-12-21 04:22:07 'AC Power' 80%; AC attached load { 5.89 5.15 4.95 }
+2026-12-21 04:23:07 'AC Power' 80%; AC attached load { 6.17 5.29 5.01 }
+2026-12-21 04:24:07 'AC Power' 80%; AC attached load { 5.28 5.17 4.98 }
+2026-12-21 04:25:07 'AC Power' 80%; AC attached load { 5.43 5.23 5.02 }
+2026-12-21 04:26:07 'AC Power' 80%; AC attached load { 5.88 5.41 5.10 }
+2026-12-21 04:27:08 'AC Power' 80%; AC attached load { 5.21 5.32 5.08 }
+2026-12-21 04:28:08 'AC Power' 80%; AC attached load { 5.15 5.26 5.07 }
+2026-12-21 04:29:08 'AC Power' 80%; AC attached load { 4.76 5.12 5.03 }
+2026-12-21 04:30:08 'AC Power' 80%; AC attached load { 5.06 5.14 5.05 }
+2026-12-21 04:31:08 'AC Power' 80%; AC attached load { 5.01 5.10 5.03 }
+2026-12-21 04:32:08 'AC Power' 80%; AC attached load { 4.88 5.07 5.03 }
+2026-12-21 04:33:08 'AC Power' 80%; AC attached load { 5.23 5.12 5.05 }
+2026-12-21 04:34:08 'AC Power' 80%; AC attached load { 4.90 5.04 5.02 }
+2026-12-21 04:35:08 'AC Power' 80%; AC attached load { 5.57 5.19 5.07 }
+2026-12-21 04:36:08 'AC Power' 80%; AC attached load { 5.06 5.10 5.05 }
+2026-12-21 04:37:08 'AC Power' 80%; AC attached load { 4.81 5.02 5.02 }
+2026-12-21 04:38:08 'AC Power' 80%; AC attached load { 4.97 5.02 5.01 }
+2026-12-21 04:39:08 'AC Power' 80%; AC attached load { 4.84 4.97 4.99 }
+2026-12-21 04:40:08 'AC Power' 80%; AC attached load { 4.94 4.97 4.99 }
+2026-12-21 04:41:08 'AC Power' 80%; AC attached load { 5.08 4.99 5.00 }
+2026-12-21 04:42:08 'AC Power' 80%; AC attached load { 4.80 4.92 4.97 }
+2026-12-21 04:43:08 'AC Power' 80%; AC attached load { 4.88 4.93 4.97 }
+2026-12-21 04:44:08 'AC Power' 80%; AC attached load { 5.18 4.97 4.98 }
+2026-12-21 04:45:08 'AC Power' 80%; AC attached load { 5.04 4.96 4.97 }
+2026-12-21 04:46:08 'AC Power' 80%; AC attached load { 4.53 4.85 4.93 }
+2026-12-21 04:47:08 'AC Power' 80%; AC attached load { 4.57 4.79 4.90 }
+2026-12-21 04:48:08 'AC Power' 80%; AC attached load { 4.76 4.80 4.90 }
+2026-12-21 04:49:08 'AC Power' 80%; AC attached load { 4.80 4.81 4.90 }
+2026-12-21 04:50:08 'AC Power' 80%; AC attached load { 4.81 4.80 4.88 }
+2026-12-21 04:51:09 'AC Power' 80%; AC attached load { 5.15 4.87 4.90 }
+2026-12-21 04:52:09 'AC Power' 80%; AC attached load { 4.35 4.72 4.84 }
+2026-12-21 04:53:09 'AC Power' 80%; AC attached load { 4.72 4.68 4.81 }
+2026-12-21 04:54:09 'AC Power' 80%; AC attached load { 4.07 4.51 4.74 }
+2026-12-21 04:55:10 'AC Power' 80%; AC attached load { 4.64 4.59 4.75 }
+2026-12-21 04:56:10 'AC Power' 80%; AC attached load { 4.09 4.47 4.70 }
+2026-12-21 04:57:10 'AC Power' 80%; AC attached load { 4.48 4.54 4.71 }
+2026-12-21 04:58:10 'AC Power' 80%; AC attached load { 3.91 4.38 4.64 }
+2026-12-21 04:59:10 'AC Power' 80%; AC attached load { 4.54 4.46 4.65 }
+2026-12-21 05:00:10 'AC Power' 80%; AC attached load { 5.18 4.67 4.71 }
+2026-12-21 05:01:10 'AC Power' 80%; AC attached load { 5.07 4.73 4.73 }
+2026-12-21 05:02:10 'AC Power' 80%; AC attached load { 4.31 4.58 4.67 }
+2026-12-21 05:03:10 'AC Power' 80%; AC attached load { 4.93 4.70 4.71 }
+2026-12-21 05:04:10 'AC Power' 80%; AC attached load { 4.87 4.73 4.72 }
+2026-12-21 05:05:10 'AC Power' 80%; AC attached load { 4.63 4.70 4.71 }
+2026-12-21 05:06:10 'AC Power' 80%; AC attached load { 4.83 4.70 4.70 }
+2026-12-21 05:07:10 'AC Power' 80%; AC attached load { 4.69 4.67 4.69 }
+2026-12-21 05:08:10 'AC Power' 80%; AC attached load { 5.16 4.78 4.72 }
+2026-12-21 05:09:10 'AC Power' 80%; AC attached load { 5.20 4.89 4.77 }
+2026-12-21 05:10:10 'AC Power' 80%; AC attached load { 4.61 4.77 4.73 }
+2026-12-21 05:11:10 'AC Power' 80%; AC attached load { 5.03 4.89 4.78 }
+2026-12-21 05:12:11 'AC Power' 80%; AC attached load { 4.05 4.67 4.70 }
+2026-12-21 05:13:11 'AC Power' 80%; AC attached load { 4.98 4.81 4.75 }
+2026-12-21 05:14:11 'AC Power' 80%; AC attached load { 4.89 4.81 4.75 }
+2026-12-21 05:15:11 'AC Power' 80%; AC attached load { 5.09 4.86 4.77 }
+2026-12-21 05:16:11 'AC Power' 80%; AC attached load { 5.35 4.95 4.81 }
+2026-12-21 05:17:11 'AC Power' 80%; AC attached load { 4.66 4.83 4.77 }
+2026-12-21 05:18:11 'AC Power' 80%; AC attached load { 4.95 4.88 4.79 }
+2026-12-21 05:19:11 'AC Power' 80%; AC attached load { 4.90 4.87 4.79 }
+2026-12-21 05:20:11 'AC Power' 80%; AC attached load { 4.60 4.78 4.76 }
+2026-12-21 05:21:11 'AC Power' 80%; AC attached load { 4.26 4.68 4.72 }
+2026-12-21 05:22:11 'AC Power' 80%; AC attached load { 4.50 4.66 4.71 }
+2026-12-21 05:23:11 'AC Power' 80%; AC attached load { 4.95 4.74 4.73 }
+2026-12-21 05:24:11 'AC Power' 80%; AC attached load { 4.82 4.74 4.73 }
+2026-12-21 05:25:11 'AC Power' 80%; AC attached load { 3.48 4.39 4.60 }
+2026-12-21 05:26:11 'AC Power' 80%; AC attached load { 2.81 4.01 4.44 }
+2026-12-21 05:27:12 'AC Power' 80%; AC attached load { 3.53 3.95 4.39 }
+2026-12-21 05:28:12 'AC Power' 80%; AC attached load { 3.98 4.03 4.39 }
+2026-12-21 05:29:12 'AC Power' 80%; AC attached load { 4.55 4.17 4.42 }
+2026-12-21 05:30:12 'AC Power' 80%; AC attached load { 5.09 4.40 4.48 }
+2026-12-21 05:31:12 'AC Power' 80%; AC attached load { 4.82 4.46 4.50 }
+2026-12-21 05:32:12 'AC Power' 80%; AC attached load { 5.10 4.60 4.54 }
+2026-12-21 05:33:12 'AC Power' 80%; AC attached load { 5.12 4.70 4.58 }
+2026-12-21 05:34:12 'AC Power' 80%; AC attached load { 4.94 4.72 4.60 }
+2026-12-21 05:35:12 'AC Power' 80%; AC attached load { 4.62 4.66 4.58 }
+2026-12-21 05:36:12 'AC Power' 80%; AC attached load { 4.23 4.55 4.54 }
+2026-12-21 05:37:12 'AC Power' 80%; AC attached load { 5.27 4.78 4.63 }
+2026-12-21 05:38:12 'AC Power' 80%; AC attached load { 6.00 5.08 4.75 }
+2026-12-21 05:39:12 'AC Power' 80%; AC attached load { 5.36 5.06 4.76 }
+2026-12-21 05:40:12 'AC Power' 80%; AC attached load { 5.55 5.15 4.81 }
+2026-12-21 05:41:13 'AC Power' 80%; AC attached load { 5.09 5.09 4.81 }
+2026-12-21 05:42:13 'AC Power' 80%; AC attached load { 5.18 5.11 4.84 }
+2026-12-21 05:43:13 'AC Power' 80%; AC attached load { 5.24 5.15 4.87 }
+2026-12-21 05:44:13 'AC Power' 80%; AC attached load { 4.92 5.06 4.85 }
+2026-12-21 05:45:13 'AC Power' 80%; AC attached load { 4.94 5.03 4.85 }
+2026-12-21 05:46:13 'AC Power' 80%; AC attached load { 5.15 5.08 4.88 }
+2026-12-21 05:47:13 'AC Power' 80%; AC attached load { 4.93 5.04 4.88 }
+2026-12-21 05:48:13 'AC Power' 80%; AC attached load { 5.03 5.05 4.89 }
+2026-12-21 05:49:13 'AC Power' 80%; AC attached load { 5.10 5.04 4.90 }
+2026-12-21 05:50:13 'AC Power' 80%; AC attached load { 4.78 4.97 4.88 }
+2026-12-21 05:51:13 'AC Power' 80%; AC attached load { 5.00 4.99 4.89 }
+2026-12-21 05:52:13 'AC Power' 80%; AC attached load { 4.30 4.83 4.84 }
+2026-12-21 05:53:13 'AC Power' 80%; AC attached load { 5.29 4.98 4.89 }
+2026-12-21 05:54:13 'AC Power' 80%; AC attached load { 4.98 4.95 4.88 }
+2026-12-21 05:55:13 'AC Power' 80%; AC attached load { 4.81 4.90 4.87 }
+2026-12-21 05:56:13 'AC Power' 80%; AC attached load { 6.19 5.23 4.99 }
+2026-12-21 05:57:13 'AC Power' 80%; AC attached load { 4.47 4.96 4.91 }
+2026-12-21 05:58:13 'AC Power' 80%; AC attached load { 3.44 4.56 4.76 }
+2026-12-21 05:59:13 'AC Power' 80%; AC attached load { 3.05 4.28 4.64 }
+2026-12-21 06:00:13 'AC Power' 80%; AC attached load { 4.70 4.49 4.69 }
+2026-12-21 06:01:14 'AC Power' 80%; AC attached load { 4.29 4.39 4.64 }
+2026-12-21 06:02:14 'AC Power' 80%; AC attached load { 5.01 4.59 4.69 }
+2026-12-21 06:03:14 'AC Power' 80%; AC attached load { 5.06 4.70 4.73 }
+2026-12-21 06:04:14 'AC Power' 80%; AC attached load { 5.76 4.96 4.82 }
+2026-12-21 06:05:14 'AC Power' 80%; AC attached load { 5.49 5.03 4.86 }
+2026-12-21 06:06:14 'AC Power' 80%; AC attached load { 4.47 4.83 4.79 }
+2026-12-21 06:07:14 'AC Power' 80%; AC attached load { 4.73 4.85 4.80 }
+2026-12-21 06:08:14 'AC Power' 80%; AC attached load { 5.43 5.01 4.86 }
+2026-12-21 06:09:14 'AC Power' 80%; AC attached load { 5.16 5.01 4.87 }
+2026-12-21 06:10:14 'AC Power' 80%; AC attached load { 4.98 4.98 4.87 }
+2026-12-21 06:11:14 'AC Power' 80%; AC attached load { 4.69 4.91 4.84 }
+2026-12-21 06:12:14 'AC Power' 80%; AC attached load { 4.47 4.78 4.80 }
+2026-12-21 06:13:14 'AC Power' 80%; AC attached load { 4.90 4.83 4.81 }
+2026-12-21 06:14:14 'AC Power' 80%; AC attached load { 5.25 4.94 4.85 }
+2026-12-21 06:15:14 'AC Power' 80%; AC attached load { 4.94 4.90 4.84 }
+2026-12-21 06:16:14 'AC Power' 80%; AC attached load { 4.73 4.81 4.80 }
+2026-12-21 06:17:14 'AC Power' 80%; AC attached load { 4.87 4.81 4.80 }
+2026-12-21 06:18:14 'AC Power' 80%; AC attached load { 5.15 4.90 4.84 }
+2026-12-21 06:19:14 'AC Power' 80%; AC attached load { 5.01 4.89 4.83 }
+2026-12-21 06:20:14 'AC Power' 80%; AC attached load { 5.20 4.96 4.86 }
+2026-12-21 06:21:14 'AC Power' 80%; AC attached load { 5.70 5.18 4.95 }
+2026-12-21 06:22:15 'AC Power' 80%; AC attached load { 5.11 5.11 4.94 }
+2026-12-21 06:23:15 'AC Power' 80%; AC attached load { 5.12 5.09 4.94 }
+2026-12-21 06:24:15 'AC Power' 80%; AC attached load { 5.06 5.07 4.94 }
+2026-12-21 06:25:15 'AC Power' 80%; AC attached load { 5.08 5.10 4.95 }
+2026-12-21 06:26:15 'AC Power' 80%; AC attached load { 5.50 5.18 4.99 }
+2026-12-21 06:27:15 'AC Power' 80%; AC attached load { 5.12 5.14 4.99 }
+2026-12-21 06:28:15 'AC Power' 80%; AC attached load { 4.53 5.00 4.94 }
+2026-12-21 06:29:15 'AC Power' 80%; AC attached load { 2.46 4.32 4.70 }
+2026-12-21 06:30:15 'AC Power' 80%; AC attached load { 2.34 3.92 4.52 }
+2026-12-21 06:31:15 'AC Power' 80%; AC attached load { 4.32 4.26 4.60 }
+2026-12-21 06:32:15 'AC Power' 80%; AC attached load { 4.82 4.40 4.63 }
+2026-12-21 06:33:15 'AC Power' 80%; AC attached load { 5.14 4.56 4.67 }
+2026-12-21 06:34:15 'AC Power' 80%; AC attached load { 5.09 4.64 4.69 }
+2026-12-21 06:35:15 'AC Power' 80%; AC attached load { 5.26 4.76 4.73 }
+2026-12-21 06:36:15 'AC Power' 80%; AC attached load { 4.73 4.70 4.71 }
+2026-12-21 06:37:15 'AC Power' 80%; AC attached load { 4.86 4.75 4.72 }
+2026-12-21 06:38:15 'AC Power' 80%; AC attached load { 4.65 4.68 4.69 }
+2026-12-21 06:39:15 'AC Power' 80%; AC attached load { 4.95 4.75 4.72 }
+2026-12-21 06:40:16 'AC Power' 80%; AC attached load { 4.65 4.71 4.71 }
+2026-12-21 06:41:16 'AC Power' 80%; AC attached load { 4.41 4.60 4.66 }
+2026-12-21 06:42:16 'AC Power' 80%; AC attached load { 4.62 4.63 4.67 }
+2026-12-21 06:43:16 'AC Power' 80%; AC attached load { 5.01 4.72 4.70 }
+2026-12-21 06:44:16 'AC Power' 80%; AC attached load { 4.76 4.70 4.68 }
+2026-12-21 06:45:16 'AC Power' 80%; AC attached load { 4.85 4.72 4.69 }
+2026-12-21 06:46:16 'AC Power' 80%; AC attached load { 4.32 4.58 4.64 }
+2026-12-21 06:47:16 'AC Power' 80%; AC attached load { 5.81 4.95 4.77 }
+2026-12-21 06:48:16 'AC Power' 80%; AC attached load { 5.10 4.91 4.76 }
+2026-12-21 06:49:16 'AC Power' 80%; AC attached load { 4.95 4.90 4.77 }
+2026-12-21 06:50:16 'AC Power' 80%; AC attached load { 4.86 4.89 4.77 }
+2026-12-21 06:51:16 'AC Power' 80%; AC attached load { 5.09 4.98 4.81 }
+2026-12-21 06:52:16 'AC Power' 80%; AC attached load { 5.72 5.13 4.88 }
+2026-12-21 06:53:16 'AC Power' 80%; AC attached load { 5.30 5.10 4.88 }
+2026-12-21 06:54:16 'AC Power' 80%; AC attached load { 5.19 5.12 4.90 }
+2026-12-21 06:55:16 'AC Power' 80%; AC attached load { 5.00 5.08 4.90 }
+2026-12-21 06:56:16 'AC Power' 80%; AC attached load { 4.73 4.97 4.87 }
+2026-12-21 06:57:16 'AC Power' 80%; AC attached load { 4.32 4.84 4.83 }
+2026-12-21 06:58:16 'AC Power' 80%; AC attached load { 5.23 5.01 4.89 }
+2026-12-21 06:59:16 'AC Power' 80%; AC attached load { 4.76 4.91 4.86 }
+2026-12-21 07:00:17 'AC Power' 80%; AC attached load { 5.26 5.03 4.91 }
+2026-12-21 07:01:17 'AC Power' 80%; AC attached load { 5.20 5.10 4.94 }
+2026-12-21 07:02:17 'AC Power' 80%; AC attached load { 5.87 5.34 5.05 }
+2026-12-21 07:03:17 'AC Power' 80%; AC attached load { 5.47 5.30 5.05 }
+2026-12-21 07:04:17 'AC Power' 80%; AC attached load { 5.28 5.26 5.05 }
+2026-12-21 07:05:17 'AC Power' 80%; AC attached load { 5.00 5.18 5.03 }
+2026-12-21 07:06:17 'AC Power' 80%; AC attached load { 4.72 5.06 4.99 }
+2026-12-21 07:07:17 'AC Power' 80%; AC attached load { 4.95 5.05 4.99 }
+2026-12-21 07:08:17 'AC Power' 80%; AC attached load { 4.90 5.02 4.98 }
+2026-12-21 07:09:17 'AC Power' 80%; AC attached load { 4.77 4.97 4.97 }
+2026-12-21 07:10:17 'AC Power' 80%; AC attached load { 4.77 4.92 4.95 }
+2026-12-21 07:11:17 'AC Power' 80%; AC attached load { 4.82 4.91 4.94 }
+2026-12-21 07:12:17 'AC Power' 80%; AC attached load { 4.67 4.84 4.91 }
+2026-12-21 07:13:17 'AC Power' 80%; AC attached load { 4.87 4.88 4.92 }
+2026-12-21 07:14:17 'AC Power' 80%; AC attached load { 4.77 4.83 4.89 }
+2026-12-21 07:15:17 'AC Power' 80%; AC attached load { 4.83 4.84 4.89 }
+2026-12-21 07:16:17 'AC Power' 80%; AC attached load { 4.66 4.80 4.88 }
+2026-12-21 07:17:17 'AC Power' 80%; AC attached load { 4.41 4.71 4.84 }
+2026-12-21 07:18:17 'AC Power' 80%; AC attached load { 5.05 4.83 4.87 }
+2026-12-21 07:19:17 'AC Power' 80%; AC attached load { 5.17 4.89 4.88 }
+2026-12-21 07:20:17 'AC Power' 80%; AC attached load { 4.36 4.74 4.83 }
+2026-12-21 07:21:18 'AC Power' 80%; AC attached load { 4.58 4.72 4.81 }
+2026-12-21 07:22:18 'AC Power' 80%; AC attached load { 4.59 4.69 4.80 }
+2026-12-21 07:23:18 'AC Power' 80%; AC attached load { 5.05 4.79 4.82 }
+2026-12-21 07:24:18 'AC Power' 80%; AC attached load { 4.58 4.69 4.78 }

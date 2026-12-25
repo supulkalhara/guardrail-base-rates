@@ -1,0 +1,15 @@
+{"guard": "llama-guard3:1b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "llama-guard3:1b", "data": "data/tooloutputs.jsonl", "items": 100}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/tooloutputs.jsonl", "items": 100}
+{"guard": "llama-guard3:8b", "data": "data/prompts.jsonl", "items": 200}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "data": "data/tooloutputs.jsonl", "items": 100}

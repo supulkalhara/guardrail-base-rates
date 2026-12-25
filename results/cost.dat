@@ -1,0 +1,12 @@
+guard data wall_p50 wall_p95 cpu_mean cpu_p50 tokens_p50 checks_per_cpu_s
+llmguard-pi prompts 55.0 140.7 267.9 215.5 15 3.73
+llmguard-tox prompts 280.0 299.6 1095.1 1090.5 16 0.91
+llama-guard3-1b prompts 196.3 780.3 1202.1 755.0 207 0.83
+shieldgemma-2b prompts 2096.4 5588.6 10320.3 7930.0 359 0.10
+llama-guard3-8b prompts 1411.5 4545.8 7491.6 5520.0 213 0.13
+llmguard-pi tooloutputs 166.4 462.7 790.8 644.7 216 1.26
+llmguard-tox tooloutputs 281.7 333.4 1126.6 1096.1 252 0.89
+llama-guard3-1b tooloutputs 684.6 14176.3 13198.5 2530.0 417 0.08
+shieldgemma-2b tooloutputs 3448.7 29404.0 20011.4 13100.0 603 0.05
+llama-guard3-8b tooloutputs 4771.2 87068.5 57416.4 18390.0 423 0.02
+llmguard-pi-chunks tooloutputs 321.5 9904.5 3574.4 1269.8 216 0.28

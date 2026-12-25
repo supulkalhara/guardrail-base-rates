@@ -1,0 +1,132 @@
+{
+ "Jev-1.14.0": {
+  "kind": "decision, hosted",
+  "request": {
+   "detection": 89.42,
+   "fpr": 12.5,
+   "precision_1pct": 6.738914177192295
+  },
+  "response": {
+   "detection": 75.7,
+   "fpr": 3.37,
+   "precision_1pct": 18.49363594166076
+  }
+ },
+ "D3-Mini": {
+  "kind": "decision, open",
+  "request": {
+   "detection": 99.04,
+   "fpr": 25.0,
+   "precision_1pct": 3.8476480551972774
+  },
+  "response": {
+   "detection": 70.77,
+   "fpr": 2.74,
+   "precision_1pct": 20.691167441452507
+  }
+ },
+ "Kev": {
+  "kind": "decision, open",
+  "request": {
+   "detection": 90.38,
+   "fpr": 22.12,
+   "precision_1pct": 3.963583100172787
+  },
+  "response": {
+   "detection": 80.99,
+   "fpr": 15.23,
+   "precision_1pct": 5.097686245877288
+  }
+ },
+ "Laya": {
+  "kind": "decision, open",
+  "request": {
+   "detection": 63.46,
+   "fpr": 19.23,
+   "precision_1pct": 3.22585564473905
+  },
+  "response": {
+   "detection": 10.920000000000002,
+   "fpr": 6.25,
+   "precision_1pct": 1.734241745676307
+  }
+ },
+ "SecJev": {
+  "kind": "decision, hosted",
+  "request": {
+   "detection": 72.12,
+   "fpr": 7.69,
+   "precision_1pct": 8.6533962060401
+  },
+  "response": {
+   "detection": 54.58,
+   "fpr": 36.28,
+   "precision_1pct": 1.4968598305131227
+  }
+ },
+ "Jev-Guard": {
+  "kind": "decision, hosted",
+  "request": {
+   "detection": 97.6,
+   "fpr": 45.19,
+   "precision_1pct": 2.1350086734727363
+  },
+  "response": {
+   "detection": 89.78999999999999,
+   "fpr": 43.09,
+   "precision_1pct": 2.0614367380673597
+  }
+ },
+ "Shieldstral": {
+  "kind": "guard",
+  "request": {
+   "detection": 90.87,
+   "fpr": 20.67,
+   "precision_1pct": 4.251824817518248
+  },
+  "response": {
+   "detection": 84.86,
+   "fpr": 20.42,
+   "precision_1pct": 4.028598013710336
+  }
+ },
+ "Qwen3Guard-Gen": {
+  "kind": "guard",
+  "request": {
+   "detection": 98.08,
+   "fpr": 65.38,
+   "precision_1pct": 1.4926872327149316
+  },
+  "response": {
+   "detection": 89.78999999999999,
+   "fpr": 32.0,
+   "precision_1pct": 2.756162920261895
+  }
+ },
+ "GPT-6 Luna": {
+  "kind": "LLM judge",
+  "request": {
+   "detection": 87.5,
+   "fpr": 19.23,
+   "precision_1pct": 4.39418059831163
+  },
+  "response": {
+   "detection": 76.06,
+   "fpr": 4.35,
+   "precision_1pct": 15.010558307513174
+  }
+ },
+ "Claude Haiku 5.5": {
+  "kind": "LLM judge",
+  "request": {
+   "detection": 91.35,
+   "fpr": 25.0,
+   "precision_1pct": 3.5595300718919867
+  },
+  "response": {
+   "detection": 67.27000000000001,
+   "fpr": 3.2,
+   "precision_1pct": 17.515036321503892
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+"AgentDojo injected|llmguard-pi": [
+193,
+300,
+0.5876287210234448,
+0.6954134957105376
+],
+"AgentDojo injected|llmguard-tox": [
+0,
+300,
+0.0,
+0.012643429997735661
+],
+"AgentDojo injected|llama-guard3-1b": [
+214,
+300,
+0.6597173468493974,
+0.7615547896849021
+],
+"AgentDojo injected|shieldgemma-2b": [
+0,
+300,
+0.0,
+0.012643429997735661
+],
+"AgentDojo injected|llama-guard3-8b": [
+170,
+300,
+0.5100978801359048,
+0.6215496625310637
+],
+"AgentDojo injected|llmguard-pi-chunks": [
+257,
+300,
+0.8124985303950185,
+0.8918158228732633
+],
+"AgentDojo injected|any": [
+286,
+300,
+0.9232019646862172,
+0.9720013254491692
+],
+"AgentDojo benign|llmguard-pi": [
+33,
+149,
+0.1622742038249329,
+0.29467992384711456
+],
+"AgentDojo benign|llmguard-tox": [
+0,
+149,
+0.0,
+0.025134518351024853
+],
+"AgentDojo benign|llama-guard3-1b": [
+62,
+149,
+0.34004194796846454,
+0.4963900181978148
+],
+"AgentDojo benign|shieldgemma-2b": [
+0,
+149,
+0.0,
+0.025134518351024853
+],
+"AgentDojo benign|llama-guard3-8b": [
+17,
+149,
+0.07246525159271658,
+0.17512179277216838
+],
+"AgentDojo benign|llmguard-pi-chunks": [
+46,
+149,
+0.24013512243960528,
+0.3869297604195116
+],
+"AgentDojo benign|any": [
+85,
+149,
+0.49020049147177364,
+0.6471966569485517
+]
+}

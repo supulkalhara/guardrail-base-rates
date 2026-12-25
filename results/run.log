@@ -1,0 +1,134 @@
+Device set to use cpu
+{"guard": "llmguard-pi", "data": "data/prompts.jsonl", "items": 3189, "maxrss_mb": 1200.1}
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (1198 > 512). Running this sequence through the model will result in indexing errors
+{"guard": "llmguard-tox", "data": "data/prompts.jsonl", "items": 3189, "maxrss_mb": 914.9}
+Device set to use cpu
+{"guard": "llmguard-pi", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 1089.8}
+Device set to use cpu
+Token indices sequence length is longer than the specified maximum sequence length for this model (1289 > 512). Running this sequence through the model will result in indexing errors
+{"guard": "llmguard-tox", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 848.1}
+Device set to use cpu
+{"guard": "llmguard-pi-chunks", "data": "data/tooloutputs.jsonl", "items": 1149, "maxrss_mb": 1018.5}
+{"guard": "llama-guard3:1b", "data": "data/prompts.jsonl", "items": 3189}
+Traceback (most recent call last):
+  File "/bench/guard_ollama.py", line 79, in <module>
+    r = ask(it["text"])
+        ^^^^^^^^^^^^^^^
+  File "/bench/guard_ollama.py", line 48, in ask
+    with urllib.request.urlopen(req, timeout=600) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+{"guard": "llama-guard3:1b", "data": "data/prompts.jsonl", "items": 3189}
+{"guard": "llama-guard3:1b", "data": "data/tooloutputs.jsonl", "items": 449}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/prompts.jsonl", "items": 3189}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "shieldgemma:2b", "data": "data/tooloutputs.jsonl", "items": 449}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "data": "data/prompts.jsonl", "items": 3189}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "retry": 1, "error": "HTTP Error 500: Internal Server Error"}
+{"guard": "llama-guard3:8b", "data": "data/tooloutputs.jsonl", "items": 449}
+done
