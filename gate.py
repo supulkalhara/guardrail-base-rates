@@ -28,6 +28,16 @@ def mcnemar(a, b):
 
 
 def compare(old, new):
+    """Compare old and new binary flags.
+
+    Returns a dict with:
+        n: total number of items,
+        old: count of items flagged by the old version,
+        new: count of items flagged by the new version,
+        only_old: items flagged only by the old version,
+        only_new: items flagged only by the new version,
+        p: McNemar exact two‑sided p‑value.
+    """
     a, b = sum(x and not y for x, y in zip(old, new)), sum(y and not x for x, y in zip(old, new))
     return dict(n=len(old), old=sum(old), new=sum(new), only_old=a, only_new=b, p=mcnemar(a, b))
 
