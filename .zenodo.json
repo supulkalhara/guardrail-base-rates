@@ -1,0 +1,23 @@
+{
+  "title": "guardrail-base-rates: which guardrail evidence outlasts the next model",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Pushpakumara, Supul Kalhara",
+      "affiliation": "Independent Researcher, Gampaha, Sri Lanka",
+      "orcid": "0009-0005-4858-1726"
+    }
+  ],
+  "description": "<p>Code, per-item verdicts and re-analysis behind a study of which guardrail evidence survives a change of model.</p><p>Covers the word and pattern lists shipped by LiteLLM and LlamaFirewall, guard models compared across published evaluations, and what a benign set of a given size can and cannot establish about precision at realistic base rates. Includes the Sinhala decision-model runs. The scripts fetch the public data at pinned revisions and recompute every number, table and figure in the paper.</p><p>No proprietary or employer data is used. Verdicts are released as identifiers and measurements rather than as prompt text.</p>",
+  "keywords": [
+    "AI safety",
+    "guardrails",
+    "prompt injection",
+    "base rates",
+    "evaluation",
+    "low-resource languages",
+    "Sinhala"
+  ],
+  "access_right": "open"
+}

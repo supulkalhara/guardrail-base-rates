@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+title: "guardrail-base-rates: which guardrail evidence outlasts the next model"
+abstract: >-
+  Code, per-item verdicts and re-analysis behind a study of guardrail evidence in
+  default-on deployments: word and pattern lists shipped by LiteLLM and
+  LlamaFirewall, guard models compared across published evaluations, and what a
+  benign set of a given size can and cannot establish about precision at realistic
+  base rates. Includes the Sinhala decision-model runs.
+type: software
+authors:
+  - family-names: Pushpakumara
+    given-names: Supul Kalhara
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0005-4858-1726"
+license: MIT
+repository-code: "https://github.com/supulkalhara/guardrail-base-rates"
+keywords:
+  - AI safety
+  - guardrails
+  - prompt injection
+  - base rates
+  - evaluation
+  - low-resource languages
+  - Sinhala
