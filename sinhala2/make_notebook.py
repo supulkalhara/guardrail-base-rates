@@ -81,7 +81,10 @@ def push(msg):
 
 note("durable storage:", "repo" if DURABLE else "NONE, /content only (results die with the runtime)")
 
-!pip -q install flash-linear-attention causal-conv1d laya 2>&1 | tail -2
+# One package per command: causal-conv1d has no wheel and fails to build without CUDA,
+# and in one combined command that failure also skipped laya, which is why the two laya
+# tokenizers are missing from the fertility table.
+!for p in flash-linear-attention causal-conv1d laya; do pip -q install $p 2>&1 | tail -1; done
 import torch, transformers
 note("torch", torch.__version__, "| transformers", transformers.__version__, "|",
      torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NO GPU")
@@ -153,6 +156,9 @@ def note(*a):          # cell 3 redefines note() without the log; put the log ba
 
 SHARD = 500
 NSHARD = (len(items) + SHARD - 1) // SHARD
+# fp32 on CPU and fp16 on a T4 do not have to agree in the third decimal, and a model whose
+# shards were produced on both would be impossible to audit afterwards. Tag every row.
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CAP = float("inf")          # was 2100s per model, which is what cut d3-lite and d3-nano short
 
 def shard_name(label, k):
@@ -175,7 +181,7 @@ def sweep(repo, label, items, done, ask, every=500):
             try:
                 rows.append({"model": label, "id": it["id"], "src": it["src"], "lang": it["lang"],
                              "form": it["form"], "cat": it["cat"], "label": it["label"],
-                             "chars": it["chars"], "p": ask(it["text"])})
+                             "chars": it["chars"], "p": ask(it["text"]), "dev": DEV})
             except Exception as e:
                 bad += 1
                 rows.append({"model": label, "id": it["id"], "src": it["src"], "lang": it["lang"],
