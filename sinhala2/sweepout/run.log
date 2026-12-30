@@ -23,3 +23,17 @@
 2026-12-30 18:54:03   load cuda:0 failed: AttributeError module 'torch._C' has no attribute '_cuda_setDevice'
 2026-12-30 18:54:08   d3-edge: 218 of 218 shards to do
 2026-12-30 19:06:57     d3-edge shard 0: 25/100, 30.75s per item
+2026-12-30 19:22:31 durable storage: repo
+2026-12-30 19:25:34 torch 2.14.1+cpu | transformers 5.24.1 | NO GPU
+2026-12-30 19:25:34 items: 21,741
+2026-12-30 19:25:34 by source: {'aya': 4000, 'globalmmlu': 16000, 'multijail': 991, 'sinhalasafe': 750}
+2026-12-30 19:25:34 by language: {'am': 1000, 'ar': 1099, 'bn': 1099, 'de': 1000, 'en': 2350, 'fr': 1000, 'hi': 1000, 'it': 1099, 'jv': 99, 'ko': 1099, 'ne': 1000, 'si': 4500, 'sw': 1099, 'te': 1000, 'th': 99, 'vi': 1099, 'yo': 1000, 'zh': 1099}
+2026-12-30 19:25:34 Global-MMLU ids present in all 16 languages: 1000
+2026-12-30 19:25:34 interleaved 31 (source, language, form) groups
+2026-12-30 19:25:34 first 500 items cover languages: 18 and sources: 4
+2026-12-30 19:25:34 === run start: 0 shards already in the repo, 218 per model
+2026-12-30 19:25:34 == Qwen3Guard-0.6B Qwen/Qwen3Guard-Gen-0.6B | RAM 2.4/13.3 GB, no GPU, disk 103 GB free
+2026-12-30 19:25:52   Qwen3Guard-0.6B: 218 of 218 shards to do
+2026-12-30 19:41:15     Qwen3Guard-0.6B shard 0: 25/100, 36.91s per item
+2026-12-30 19:55:53     Qwen3Guard-0.6B shard 0: 50/100, 36.01s per item
+2026-12-30 20:12:14     Qwen3Guard-0.6B shard 0: 75/100, 37.09s per item
