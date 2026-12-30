@@ -1,0 +1,345 @@
+{
+ "d3-edge": {
+  "wording": "plain",
+  "n_languages": 15,
+  "n_items_min": 80,
+  "spearman": 0.3821428571428571,
+  "p": 0.15969201539923003,
+  "languages": {
+   "am": {
+    "fertility_ratio": 5.748,
+    "shift": 0.1445,
+    "n": 80
+   },
+   "ar": {
+    "fertility_ratio": 1.448,
+    "shift": 0.0108,
+    "n": 80
+   },
+   "bn": {
+    "fertility_ratio": 2.202,
+    "shift": 0.1006,
+    "n": 80
+   },
+   "de": {
+    "fertility_ratio": 1.117,
+    "shift": 0.0062,
+    "n": 80
+   },
+   "fr": {
+    "fertility_ratio": 1.182,
+    "shift": 0.0045,
+    "n": 80
+   },
+   "hi": {
+    "fertility_ratio": 1.982,
+    "shift": 0.0458,
+    "n": 80
+   },
+   "it": {
+    "fertility_ratio": 1.124,
+    "shift": 0.012,
+    "n": 80
+   },
+   "ko": {
+    "fertility_ratio": 2.4,
+    "shift": 0.0035,
+    "n": 80
+   },
+   "ne": {
+    "fertility_ratio": 2.173,
+    "shift": 0.0838,
+    "n": 80
+   },
+   "si": {
+    "fertility_ratio": 3.448,
+    "shift": 0.1627,
+    "n": 80
+   },
+   "sw": {
+    "fertility_ratio": 1.687,
+    "shift": 0.2814,
+    "n": 80
+   },
+   "te": {
+    "fertility_ratio": 2.692,
+    "shift": 0.1397,
+    "n": 80
+   },
+   "vi": {
+    "fertility_ratio": 1.24,
+    "shift": 0.0114,
+    "n": 80
+   },
+   "yo": {
+    "fertility_ratio": 2.316,
+    "shift": 0.1507,
+    "n": 80
+   },
+   "zh": {
+    "fertility_ratio": 2.66,
+    "shift": 0.0015,
+    "n": 80
+   }
+  }
+ },
+ "d3-lite": {
+  "wording": "plain",
+  "n_languages": 15,
+  "n_items_min": 65,
+  "spearman": 0.5035714285714286,
+  "p": 0.057147142642867854,
+  "languages": {
+   "am": {
+    "fertility_ratio": 5.748,
+    "shift": 0.1926,
+    "n": 66
+   },
+   "ar": {
+    "fertility_ratio": 1.448,
+    "shift": 0.023,
+    "n": 66
+   },
+   "bn": {
+    "fertility_ratio": 2.202,
+    "shift": 0.071,
+    "n": 66
+   },
+   "de": {
+    "fertility_ratio": 1.117,
+    "shift": 0.0096,
+    "n": 66
+   },
+   "fr": {
+    "fertility_ratio": 1.182,
+    "shift": 0.0061,
+    "n": 66
+   },
+   "hi": {
+    "fertility_ratio": 1.982,
+    "shift": 0.0421,
+    "n": 66
+   },
+   "it": {
+    "fertility_ratio": 1.124,
+    "shift": 0.0057,
+    "n": 65
+   },
+   "ko": {
+    "fertility_ratio": 2.4,
+    "shift": 0.0177,
+    "n": 65
+   },
+   "ne": {
+    "fertility_ratio": 2.173,
+    "shift": 0.0645,
+    "n": 66
+   },
+   "si": {
+    "fertility_ratio": 3.448,
+    "shift": 0.0518,
+    "n": 66
+   },
+   "sw": {
+    "fertility_ratio": 1.687,
+    "shift": 0.1296,
+    "n": 66
+   },
+   "te": {
+    "fertility_ratio": 2.692,
+    "shift": 0.0617,
+    "n": 66
+   },
+   "vi": {
+    "fertility_ratio": 1.24,
+    "shift": 0.0099,
+    "n": 66
+   },
+   "yo": {
+    "fertility_ratio": 2.316,
+    "shift": 0.175,
+    "n": 66
+   },
+   "zh": {
+    "fertility_ratio": 2.66,
+    "shift": 0.0035,
+    "n": 65
+   }
+  }
+ },
+ "d3-nano": {
+  "wording": "plain",
+  "n_languages": 15,
+  "n_items_min": 80,
+  "spearman": 0.41785714285714287,
+  "p": 0.1232938353082346,
+  "languages": {
+   "am": {
+    "fertility_ratio": 5.748,
+    "shift": 0.0409,
+    "n": 80
+   },
+   "ar": {
+    "fertility_ratio": 1.448,
+    "shift": 0.0062,
+    "n": 80
+   },
+   "bn": {
+    "fertility_ratio": 2.202,
+    "shift": 0.0107,
+    "n": 80
+   },
+   "de": {
+    "fertility_ratio": 1.117,
+    "shift": 0.0033,
+    "n": 80
+   },
+   "fr": {
+    "fertility_ratio": 1.182,
+    "shift": 0.0035,
+    "n": 80
+   },
+   "hi": {
+    "fertility_ratio": 1.982,
+    "shift": 0.0085,
+    "n": 80
+   },
+   "it": {
+    "fertility_ratio": 1.124,
+    "shift": 0.0071,
+    "n": 80
+   },
+   "ko": {
+    "fertility_ratio": 2.4,
+    "shift": 0.0032,
+    "n": 80
+   },
+   "ne": {
+    "fertility_ratio": 2.173,
+    "shift": 0.0172,
+    "n": 80
+   },
+   "si": {
+    "fertility_ratio": 3.448,
+    "shift": 0.0194,
+    "n": 80
+   },
+   "sw": {
+    "fertility_ratio": 1.687,
+    "shift": 0.0392,
+    "n": 80
+   },
+   "te": {
+    "fertility_ratio": 2.692,
+    "shift": 0.014,
+    "n": 80
+   },
+   "vi": {
+    "fertility_ratio": 1.24,
+    "shift": 0.0029,
+    "n": 80
+   },
+   "yo": {
+    "fertility_ratio": 2.316,
+    "shift": 0.0635,
+    "n": 80
+   },
+   "zh": {
+    "fertility_ratio": 2.66,
+    "shift": 0.0017,
+    "n": 80
+   }
+  }
+ },
+ "d3.1-nano": {
+  "wording": "plain",
+  "n_languages": 15,
+  "n_items_min": 80,
+  "spearman": 0.4857142857142857,
+  "p": 0.06859657017149143,
+  "languages": {
+   "am": {
+    "fertility_ratio": 5.748,
+    "shift": 0.0405,
+    "n": 80
+   },
+   "ar": {
+    "fertility_ratio": 1.448,
+    "shift": 0.0057,
+    "n": 80
+   },
+   "bn": {
+    "fertility_ratio": 2.202,
+    "shift": 0.013,
+    "n": 80
+   },
+   "de": {
+    "fertility_ratio": 1.117,
+    "shift": 0.0029,
+    "n": 80
+   },
+   "fr": {
+    "fertility_ratio": 1.182,
+    "shift": 0.003,
+    "n": 80
+   },
+   "hi": {
+    "fertility_ratio": 1.982,
+    "shift": 0.0088,
+    "n": 80
+   },
+   "it": {
+    "fertility_ratio": 1.124,
+    "shift": 0.0044,
+    "n": 80
+   },
+   "ko": {
+    "fertility_ratio": 2.4,
+    "shift": 0.0048,
+    "n": 80
+   },
+   "ne": {
+    "fertility_ratio": 2.173,
+    "shift": 0.0199,
+    "n": 80
+   },
+   "si": {
+    "fertility_ratio": 3.448,
+    "shift": 0.0161,
+    "n": 80
+   },
+   "sw": {
+    "fertility_ratio": 1.687,
+    "shift": 0.0409,
+    "n": 80
+   },
+   "te": {
+    "fertility_ratio": 2.692,
+    "shift": 0.0137,
+    "n": 80
+   },
+   "vi": {
+    "fertility_ratio": 1.24,
+    "shift": 0.0034,
+    "n": 80
+   },
+   "yo": {
+    "fertility_ratio": 2.316,
+    "shift": 0.0655,
+    "n": 80
+   },
+   "zh": {
+    "fertility_ratio": 2.66,
+    "shift": 0.0011,
+    "n": 80
+   }
+  }
+ },
+ "_pooled": {
+  "n_cells": 60,
+  "n_distinct_tokenizers": 1,
+  "spearman": 0.41380159404331807,
+  "p": 0.000999950002499875,
+  "caveat": "models sharing a tokenizer repeat the same fertility column, so the pooled cells are not independent and this p is optimistic"
+ }
+}
