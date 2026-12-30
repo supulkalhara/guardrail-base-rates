@@ -231,6 +231,15 @@ PLAN = [
   ("vllm-sr/Decision-2.0-Nox-4B",         "Nox-4B",          run_systemone),      # head + backbone, new
 ]
 
+if DEV == "cpu":
+    # Measured, not assumed: d3-edge on this CPU runtime ran at 30.75 s an item, because the
+    # gated-delta kernels have no CPU build and transformers falls back to a reference path.
+    # 21,741 items at that rate is 186 hours for one model. Qwen3Guard is an ordinary dense
+    # transformer with no missing kernel, so on CPU it is the only part of the plan that can
+    # finish anything. Put it first and let the rest wait for a GPU.
+    PLAN = ([p for p in PLAN if p[1].startswith("Qwen3Guard")]
+            + [p for p in PLAN if not p[1].startswith("Qwen3Guard")])
+
 def resources():
     """RAM and VRAM, so the log says which model the runtime died under."""
     import shutil
