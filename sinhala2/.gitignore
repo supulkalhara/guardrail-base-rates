@@ -1,0 +1,5 @@
+# Rebuildable from the datasets-server by build_corpus.py; corpus.jsonl is the artefact.
+raw/
+# Shards come down from Drive and are large; the tables and facts.json are what the paper reads.
+results/shards/
+PROGRESS.md

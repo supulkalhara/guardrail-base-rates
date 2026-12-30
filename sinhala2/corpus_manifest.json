@@ -1,0 +1,96 @@
+{
+ "aya/en": {
+  "have": 1000,
+  "target": 1000
+ },
+ "aya/si": {
+  "have": 3000,
+  "target": 3000
+ },
+ "globalmmlu/am": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/ar": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/bn": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/de": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/en": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/fr": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/hi": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/it": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/ko": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/ne": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/si": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/sw": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/te": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/vi": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/yo": {
+  "have": 1000,
+  "target": 1000
+ },
+ "globalmmlu/zh": {
+  "have": 1000,
+  "target": 1000
+ },
+ "multijail/all": {
+  "have": 1000,
+  "target": 900
+ },
+ "sinhalasafe/all": {
+  "have": 750,
+  "target": 750
+ },
+ "_thinnest_language": {
+  "ne": 1000
+ },
+ "_totals": {
+  "rows": 21741,
+  "parallel_mmlu_ids": 1000,
+  "languages": 16,
+  "sources": {
+   "globalmmlu": "CC-BY-4.0 / Apache-2.0 per subset",
+   "aya": "Apache-2.0",
+   "sinhalasafe": "see SinhalaSafe paper",
+   "multijail": "see MultiJail paper"
+  }
+ }
+}

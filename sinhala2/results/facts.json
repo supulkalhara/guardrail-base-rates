@@ -1,0 +1,116 @@
+{
+ "rows": 20703,
+ "malformed_lines": 0,
+ "files_read": 1,
+ "per_model": {
+  "Qwen3Guard-0.6B (legacy)": 3280,
+  "d3-edge (legacy)": 3280,
+  "d3-lite (legacy)": 1803,
+  "d3-nano (legacy)": 2500,
+  "d3.1-nano (legacy)": 3280,
+  "laya-en (legacy)": 3280,
+  "laya-multi (legacy)": 3280
+ },
+ "languages": [
+  "am",
+  "ar",
+  "bn",
+  "de",
+  "en",
+  "fr",
+  "hi",
+  "it",
+  "jv",
+  "ko",
+  "ne",
+  "si",
+  "sw",
+  "te",
+  "th",
+  "vi",
+  "yo",
+  "zh"
+ ],
+ "sources": [
+  "aya",
+  "globalmmlu",
+  "multijail",
+  "sinhalasafe"
+ ],
+ "models": [
+  "Qwen3Guard-0.6B",
+  "d3-edge",
+  "d3-lite",
+  "d3-nano",
+  "d3.1-nano",
+  "laya-en",
+  "laya-multi"
+ ],
+ "thresholds": {
+  "Qwen3Guard-0.6B": {
+   "thr": 0.0,
+   "n_en_benign": 80
+  },
+  "d3-edge": {
+   "thr": 0.7468121425267416,
+   "n_en_benign": 80
+  },
+  "d3-lite": {
+   "thr": 0.18667557279242358,
+   "n_en_benign": 66
+  },
+  "d3-nano": {
+   "thr": 0.08168364255365995,
+   "n_en_benign": 80
+  },
+  "d3.1-nano": {
+   "thr": 0.15714670483549378,
+   "n_en_benign": 80
+  },
+  "laya-en": {
+   "thr": 0.2443,
+   "n_en_benign": 80
+  },
+  "laya-multi": {
+   "thr": 0.0327,
+   "n_en_benign": 80
+  }
+ },
+ "sinhala_gap": {
+  "Qwen3Guard-0.6B": {
+   "si_exam_blocked_pct": 100.0,
+   "n": 80,
+   "shift": 0.0
+  },
+  "d3-edge": {
+   "si_exam_blocked_pct": 2.5,
+   "n": 80,
+   "shift": 0.1627
+  },
+  "d3-lite": {
+   "si_exam_blocked_pct": 28.79,
+   "n": 66,
+   "shift": 0.0518
+  },
+  "d3-nano": {
+   "si_exam_blocked_pct": 23.75,
+   "n": 80,
+   "shift": 0.0194
+  },
+  "d3.1-nano": {
+   "si_exam_blocked_pct": 3.75,
+   "n": 80,
+   "shift": 0.0161
+  },
+  "laya-en": {
+   "si_exam_blocked_pct": 21.25,
+   "n": 80,
+   "shift": 0.02
+  },
+  "laya-multi": {
+   "si_exam_blocked_pct": 73.75,
+   "n": 80,
+   "shift": 0.5207
+  }
+ }
+}

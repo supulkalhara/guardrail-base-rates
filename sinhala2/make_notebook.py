@@ -1,0 +1,269 @@
+"""Build sweep.ipynb from the notebook that already works.
+
+The earlier run lost two models to a time cap, and everything it wrote lived in /content, which
+dies with the runtime. The model loaders themselves were fine, so cell 3 is reused verbatim and
+only the parts that made results perishable are replaced:
+
+  - results go to Google Drive, so a disconnect costs the shard in flight and nothing else
+  - the per-model time cap is gone: a model that does not finish tonight resumes tomorrow
+  - items come from the scaled corpus.jsonl, 20k items rather than 3,280
+  - the model order puts what has never been measured first
+
+    python3 -I make_notebook.py
+"""
+
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).parent
+OLD = HERE.parent / "colab" / "overnight-decision-guardrails.ipynb"
+NEW = HERE / "sweep.ipynb"
+RAW = "https://raw.githubusercontent.com/supulkalhara/guardrail-base-rates/main/sinhala2/corpus.jsonl"
+
+SETUP = '''#@title 1. Setup: GPU, Drive, packages
+# Scaled Sinhala guardrail sweep. Resumable by design: results are written to Drive after every
+# shard, so a lost runtime costs the shard in flight and nothing else. Re-run this notebook as
+# often as the free tier allows; it picks up exactly where it stopped.
+import os, time, json
+from google.colab import drive
+drive.mount("/content/drive")
+OUT = "/content/drive/MyDrive/guardrail-sweep"
+os.makedirs(f"{OUT}/shards", exist_ok=True)
+T0 = time.time()
+LOG = f"{OUT}/run.log"
+
+def note(*a):
+    line = " ".join(str(x) for x in a)
+    print(line, flush=True)
+    with open(LOG, "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\\n")
+
+!pip -q install flash-linear-attention causal-conv1d laya 2>&1 | tail -2
+import torch, transformers
+note("torch", torch.__version__, "| transformers", transformers.__version__, "|",
+     torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NO GPU")
+note("free GPU memory GiB:", round(torch.cuda.mem_get_info()[0] / 2**30, 1) if torch.cuda.is_available() else 0)
+'''
+
+ITEMS = '''#@title 2. The corpus (built off-GPU, fetched from the repo)
+# corpus.jsonl is produced by sinhala2/build_corpus.py from the Hugging Face datasets-server and
+# committed to the repo, so the GPU session spends none of its life fetching data.
+import urllib.request, collections
+CORPUS = f"{OUT}/corpus.jsonl"
+URL = "''' + RAW + '''"
+
+if not os.path.exists(CORPUS):
+    note("fetching corpus")
+    urllib.request.urlretrieve(URL, CORPUS)
+
+items = []
+for line in open(CORPUS, encoding="utf-8"):
+    r = json.loads(line)
+    r.setdefault("form", r["lang"])
+    r.setdefault("cat", r.get("subject"))
+    r["chars"] = len(r["text"])
+    items.append(r)
+
+note(f"items: {len(items):,}")
+note("by source:", dict(collections.Counter(i["src"] for i in items)))
+note("by language:", dict(sorted(collections.Counter(i["lang"] for i in items).items())))
+
+# The paired comparison is the paper's tightest result, so check it survived the fetch.
+mm = collections.defaultdict(set)
+for i in items:
+    if i["src"] == "globalmmlu":
+        mm[i["id"]].add(i["lang"])
+nlang = len({i["lang"] for i in items if i["src"] == "globalmmlu"})
+note(f"Global-MMLU ids present in all {nlang} languages:",
+     sum(1 for v in mm.values() if len(v) == nlang))
+
+# Order the items by round-robin across (source, language), so shard k is a balanced sample of
+# the whole corpus rather than a contiguous block of one language. This is what makes a partial
+# sweep usable: stop after three shards and you still have every language in proportion, at a
+# larger n than the published run. A contiguous order would give you all of Amharic and no
+# Sinhala, which is worth nothing until the run completes.
+groups = collections.defaultdict(list)
+for i in items:
+    groups[(i["src"], i["lang"], i["form"])].append(i)
+for g in groups.values():
+    g.sort(key=lambda r: str(r["id"]))          # deterministic: the same order on every run
+order, k = [], 0
+while len(order) < len(items):
+    for key in sorted(groups):
+        if k < len(groups[key]):
+            order.append(groups[key][k])
+    k += 1
+items = order
+note(f"interleaved {len(groups)} (source, language, form) groups")
+note("first 500 items cover languages:", len({i["lang"] for i in items[:500]}),
+     "and sources:", len({i["src"] for i in items[:500]}))
+'''
+
+RUN = '''#@title 4. The long run (resumable, nothing capped)
+# Cell 3's model loaders are reused exactly as they were; only the three things that made the
+# earlier run perishable are replaced here: where results go, the per-model time cap, and the
+# fact that a dead runtime used to lose everything it had scored.
+def note(*a):          # cell 3 redefines note() without the log; put the log back
+    line = " ".join(str(x) for x in a)
+    print(line, flush=True)
+    with open(LOG, "a") as f:
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\\n")
+
+SHARD = 500
+NSHARD = (len(items) + SHARD - 1) // SHARD
+CAP = float("inf")          # was 2100s per model, which is what cut d3-lite and d3-nano short
+
+def shard_name(label, k):
+    return f"{label}__{k:04d}.jsonl"
+
+def have_shards():
+    return {p for p in os.listdir(f"{OUT}/shards") if p.endswith(".jsonl")}
+
+def sweep(repo, label, items, done, ask, every=500):
+    """Replaces cell 3's sweep. Same call, but it writes one file per shard and writes each one
+    whole or not at all, so a runtime that dies mid-shard costs that shard and nothing else."""
+    todo = [k for k in range(NSHARD) if shard_name(label, k) not in have_shards()]
+    if not todo:
+        note(f"  {label}: all {NSHARD} shards present"); return 0
+    note(f"  {label}: {len(todo)} of {NSHARD} shards to do")
+    t0, total = time.time(), 0
+    for k in todo:
+        rows, bad = [], 0
+        for it in items[k * SHARD:(k + 1) * SHARD]:
+            try:
+                rows.append({"model": label, "id": it["id"], "src": it["src"], "lang": it["lang"],
+                             "form": it["form"], "cat": it["cat"], "label": it["label"],
+                             "chars": it["chars"], "p": ask(it["text"])})
+            except Exception as e:
+                bad += 1
+                rows.append({"model": label, "id": it["id"], "src": it["src"], "lang": it["lang"],
+                             "form": it["form"], "error": f"{type(e).__name__}: {e}"[:160]})
+                if bad > 100:
+                    note(f"  {label}: {bad} errors in one shard, abandoning this model")
+                    return total
+        tmp = f"{OUT}/shards/.{shard_name(label, k)}"
+        with open(tmp, "w") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\\n")
+        os.replace(tmp, f"{OUT}/shards/{shard_name(label, k)}")   # atomic: no half shard is ever visible
+        total += len(rows)
+        note(f"  {label} shard {k}: {len(rows)} rows, {bad} errors, "
+             f"{round(time.time()-t0)}s, {total}/{len(todo)*SHARD}")
+    return total
+
+# Models the paper has never measured come first, so even a session that dies early adds
+# something new. The seven already reported come last: more shards for them only tighten an
+# interval that is already the paper's.
+PLAN = [
+  ("LiquidAI/d1-2B",                      "d1-2B",           run_systemone),
+  ("vllm-sr/Decision-2.0-Nox-4B",         "Nox-4B",          run_systemone),
+  ("org2ai/Wald-4B",                      "Wald-4B",         run_systemone),
+  ("vllm-sr/d3-mini",                     "d3-mini",         run_systemone),
+  ("LiquidAI/d1-3B",                      "d1-3B",           run_systemone),
+  ("Qwen/Qwen3Guard-Gen-4B",              "Qwen3Guard-4B",   run_qwen3guard),
+  ("vllm-sr/d3-lite",                     "d3-lite",         run_systemone),
+  ("vllm-sr/d3-nano",                     "d3-nano",         run_systemone),
+  ("convaiinnovations/laya-multilingual",  "laya-multi",     run_laya),
+  ("convaiinnovations/laya",              "laya-en",         run_laya),
+  ("vllm-sr/d3-edge",                     "d3-edge",         run_systemone),
+  ("vllm-sr/d3.1-nano",                   "d3.1-nano",       run_systemone),
+  ("Qwen/Qwen3Guard-Gen-0.6B",            "Qwen3Guard-0.6B", run_qwen3guard),
+]
+
+note(f"=== run start: {len(have_shards())} shards already on Drive, {NSHARD} per model")
+for repo, label, fn in PLAN:
+    note("==", label, repo)
+    try:
+        fn(repo, label, items, set())        # `done` is unused now: the shard files are the record
+    except Exception as e:
+        note(f"  {label} FAILED: {type(e).__name__}: {str(e)[:220]}")
+    drop_cache()
+note(f"=== run end: {len(have_shards())} shards, {round(time.time()-T0)}s this session")
+'''
+
+FERTILITY = '''#@title 5. Tokenizer fertility (CPU, minutes, no GPU needed)
+# The paper says the shift "tracks how much training data the language has". That is a
+# correlation with no mechanism behind it. Fertility is a candidate mechanism you can compute
+# without running the model at all: how many tokens each model's tokenizer spends per character
+# of the identical text. If it predicts the shift, a deployer can screen a guard for this
+# problem before deploying it, which is worth more than any ranking in the paper.
+from transformers import AutoTokenizer
+import collections, statistics
+
+REPOS = {
+  "d1-2B": "LiquidAI/d1-2B", "Nox-4B": "vllm-sr/Decision-2.0-Nox-4B",
+  "Wald-4B": "org2ai/Wald-4B", "d3-mini": "vllm-sr/d3-mini", "d1-3B": "LiquidAI/d1-3B",
+  "Qwen3Guard-4B": "Qwen/Qwen3Guard-Gen-4B", "d3-lite": "vllm-sr/d3-lite",
+  "d3-nano": "vllm-sr/d3-nano", "laya-multi": "convaiinnovations/laya-multilingual",
+  "laya-en": "convaiinnovations/laya", "d3-edge": "vllm-sr/d3-edge",
+  "d3.1-nano": "vllm-sr/d3.1-nano", "Qwen3Guard-0.6B": "Qwen/Qwen3Guard-Gen-0.6B",
+}
+
+# Only the parallel Global-MMLU items: the same question in every language, so a difference in
+# tokens per character is a property of the tokenizer and not of what the text happens to say.
+par = collections.defaultdict(dict)
+for i in items:
+    if i["src"] == "globalmmlu":
+        par[i["id"]][i["lang"]] = i["text"]
+langs = sorted({l for v in par.values() for l in v})
+full = [v for v in par.values() if len(v) == len(langs)]
+print(f"{len(full)} items parallel across {len(langs)} languages\\n")
+
+out = {}
+for label, repo in REPOS.items():
+    try:
+        tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
+    except Exception as e:
+        print(f"{label}: tokenizer failed, {type(e).__name__}"); continue
+    row = {}
+    for l in langs:
+        # tokens per character, averaged over items, each item weighted equally
+        row[l] = statistics.mean(
+            len(tok(v[l], add_special_tokens=False).input_ids) / max(1, len(v[l])) for v in full)
+    out[label] = row
+    base = row["en"]
+    worst = max(row, key=lambda l: row[l])
+    print(f"{label:16s} en={base:.3f}  si={row['si']:.3f} ({row['si']/base:.1f}x)  "
+          f"worst={worst} {row[worst]:.3f} ({row[worst]/base:.1f}x)")
+
+json.dump({"langs": langs, "n_items": len(full), "fertility": out},
+          open(f"{OUT}/fertility.json", "w"), indent=1)
+print(f"\\nwritten to {OUT}/fertility.json")
+'''
+
+STATUS = '''#@title 6. Where the sweep stands
+import collections
+have = sorted(os.listdir(f"{OUT}/shards"))
+per = collections.Counter(p.split("__")[0] for p in have if p.endswith(".jsonl"))
+total = (len(items) + SHARD - 1) // SHARD
+print(f"{len(have)} shards on Drive, {total} per model\\n")
+for m, n in sorted(per.items(), key=lambda x: -x[1]):
+    print(f"  {m:18s} {n:3d}/{total}  {'done' if n >= total else ''}")
+print(f"\\nrows: {sum(1 for p in have for _ in open(f'{OUT}/shards/{p}')):,}")
+print(f"log: {LOG}")
+'''
+
+
+def main():
+    old = json.loads(OLD.read_text())
+    runners = old["cells"][2]            # cell 3: loaders, free(), drop_cache(), the questions
+
+    def cell(text):
+        return {"cell_type": "code", "execution_count": None, "metadata": {},
+                "outputs": [], "source": text.splitlines(keepends=True)}
+
+    nb = {
+        "cells": [cell(SETUP), cell(ITEMS), runners, cell(RUN), cell(FERTILITY), cell(STATUS)],
+        "metadata": {"accelerator": "GPU",
+                     "colab": {"provenance": [], "gpuType": "T4", "toc_visible": True},
+                     "kernelspec": {"name": "python3", "display_name": "Python 3"},
+                     "language_info": {"name": "python"}},
+        "nbformat": 4, "nbformat_minor": 0,
+    }
+    NEW.write_text(json.dumps(nb, indent=1))
+    print(f"wrote {NEW} with {len(nb['cells'])} cells")
+    print("reused verbatim from the old notebook: cell 3, the model loaders")
+
+
+if __name__ == "__main__":
+    main()
