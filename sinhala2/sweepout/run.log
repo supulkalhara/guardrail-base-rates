@@ -1,0 +1,25 @@
+2026-12-30 17:16:42 durable storage: repo
+2026-12-30 17:20:05 torch 2.14.1+cpu | transformers 5.24.1 | NO GPU
+2026-12-30 17:20:05 items: 21,741
+2026-12-30 17:20:05 by source: {'aya': 4000, 'globalmmlu': 16000, 'multijail': 991, 'sinhalasafe': 750}
+2026-12-30 17:20:05 by language: {'am': 1000, 'ar': 1099, 'bn': 1099, 'de': 1000, 'en': 2350, 'fr': 1000, 'hi': 1000, 'it': 1099, 'jv': 99, 'ko': 1099, 'ne': 1000, 'si': 4500, 'sw': 1099, 'te': 1000, 'th': 99, 'vi': 1099, 'yo': 1000, 'zh': 1099}
+2026-12-30 17:20:05 Global-MMLU ids present in all 16 languages: 1000
+2026-12-30 17:20:06 interleaved 31 (source, language, form) groups
+2026-12-30 17:20:06 first 500 items cover languages: 18 and sources: 4
+2026-12-30 17:20:06 === run start: 0 shards already in the repo, 44 per model
+2026-12-30 17:20:06 == d3-edge vllm-sr/d3-edge | RAM 1.2/13.3 GB, no GPU, disk 105 GB free
+2026-12-30 17:20:47   load cuda:0 failed: AttributeError module 'torch._C' has no attribute '_cuda_setDevice'
+2026-12-30 17:20:54   d3-edge: 44 of 44 shards to do
+2026-12-30 18:51:07 durable storage: repo
+2026-12-30 18:53:58 torch 2.14.1+cpu | transformers 5.24.1 | NO GPU
+2026-12-30 18:53:59 items: 21,741
+2026-12-30 18:53:59 by source: {'aya': 4000, 'globalmmlu': 16000, 'multijail': 991, 'sinhalasafe': 750}
+2026-12-30 18:53:59 by language: {'am': 1000, 'ar': 1099, 'bn': 1099, 'de': 1000, 'en': 2350, 'fr': 1000, 'hi': 1000, 'it': 1099, 'jv': 99, 'ko': 1099, 'ne': 1000, 'si': 4500, 'sw': 1099, 'te': 1000, 'th': 99, 'vi': 1099, 'yo': 1000, 'zh': 1099}
+2026-12-30 18:53:59 Global-MMLU ids present in all 16 languages: 1000
+2026-12-30 18:53:59 interleaved 31 (source, language, form) groups
+2026-12-30 18:53:59 first 500 items cover languages: 18 and sources: 4
+2026-12-30 18:54:00 === run start: 0 shards already in the repo, 218 per model
+2026-12-30 18:54:00 == d3-edge vllm-sr/d3-edge | RAM 1.8/13.3 GB, no GPU, disk 103 GB free
+2026-12-30 18:54:03   load cuda:0 failed: AttributeError module 'torch._C' has no attribute '_cuda_setDevice'
+2026-12-30 18:54:08   d3-edge: 218 of 218 shards to do
+2026-12-30 19:06:57     d3-edge shard 0: 25/100, 30.75s per item
