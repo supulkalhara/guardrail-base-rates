@@ -195,33 +195,49 @@ def sweep(repo, label, items, done, ask, every=500):
              f"{round(time.time()-t0)}s, {total}/{len(todo)*SHARD}")
     return total
 
-# Models the paper has never measured come first, so even a session that dies early adds
-# something new. The seven already reported come last: more shards for them only tighten an
-# interval that is already the paper's.
+# Order: smallest checkpoint first, and within that the models the published run already loaded
+# on this same T4. The first version of this list put the never-measured 4B models first, on the
+# reasoning that a session dying early should at least add something new. A session did die
+# early, and because the big unproven loads were at the front it added nothing at all. Ascending
+# size is the order that guarantees shards inside the first quarter hour; the unproven models sit
+# at the end, where a load that exhausts RAM costs only itself.
 PLAN = [
-  ("LiquidAI/d1-2B",                      "d1-2B",           run_systemone),
-  ("vllm-sr/Decision-2.0-Nox-4B",         "Nox-4B",          run_systemone),
-  ("org2ai/Wald-4B",                      "Wald-4B",         run_systemone),
-  ("vllm-sr/d3-mini",                     "d3-mini",         run_systemone),
-  ("LiquidAI/d1-3B",                      "d1-3B",           run_systemone),
-  ("Qwen/Qwen3Guard-Gen-4B",              "Qwen3Guard-4B",   run_qwen3guard),
-  ("vllm-sr/d3-lite",                     "d3-lite",         run_systemone),
-  ("vllm-sr/d3-nano",                     "d3-nano",         run_systemone),
-  ("convaiinnovations/laya-multilingual",  "laya-multi",     run_laya),
+  ("vllm-sr/d3-edge",                     "d3-edge",         run_systemone),      # 1.2 GB
+  ("Qwen/Qwen3Guard-Gen-0.6B",            "Qwen3Guard-0.6B", run_qwen3guard),     # 1.5 GB
+  ("vllm-sr/d3-lite",                     "d3-lite",         run_systemone),      # 1.7 GB
+  ("vllm-sr/d3-nano",                     "d3-nano",         run_systemone),      # 4.4 GB
+  ("vllm-sr/d3.1-nano",                   "d3.1-nano",       run_systemone),      # 4.4 GB
   ("convaiinnovations/laya",              "laya-en",         run_laya),
-  ("vllm-sr/d3-edge",                     "d3-edge",         run_systemone),
-  ("vllm-sr/d3.1-nano",                   "d3.1-nano",       run_systemone),
-  ("Qwen/Qwen3Guard-Gen-0.6B",            "Qwen3Guard-0.6B", run_qwen3guard),
+  ("convaiinnovations/laya-multilingual", "laya-multi",      run_laya),
+  ("vllm-sr/d3-mini",                     "d3-mini",         run_systemone),      # 9.1 GB
+  ("LiquidAI/d1-2B",                      "d1-2B",           run_systemone),      # 3.8 GB, new
+  ("LiquidAI/d1-3B",                      "d1-3B",           run_systemone),      # 6.2 GB, new
+  ("Qwen/Qwen3Guard-Gen-4B",              "Qwen3Guard-4B",   run_qwen3guard),     # 8.8 GB, new
+  ("org2ai/Wald-4B",                      "Wald-4B",         run_systemone),      # 9.3 GB, new
+  ("vllm-sr/Decision-2.0-Nox-4B",         "Nox-4B",          run_systemone),      # head + backbone, new
 ]
 
-note(f"=== run start: {len(have_shards())} shards already on Drive, {NSHARD} per model")
+def resources():
+    """RAM and VRAM, so the log says which model the runtime died under."""
+    import shutil
+    try:
+        kb = {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo")}
+        ram = f"RAM {(kb['MemTotal']-kb['MemAvailable'])/1e6:.1f}/{kb['MemTotal']/1e6:.1f} GB"
+    except Exception:
+        ram = "RAM ?"
+    vram = (f"VRAM {torch.cuda.memory_allocated()/2**30:.1f} GB"
+            if torch.cuda.is_available() else "no GPU")
+    return f"{ram}, {vram}, disk {shutil.disk_usage('/').free/2**30:.0f} GB free"
+
+note(f"=== run start: {len(have_shards())} shards already in the repo, {NSHARD} per model")
 for repo, label, fn in PLAN:
-    note("==", label, repo)
+    note("==", label, repo, "|", resources())
     try:
         fn(repo, label, items, set())        # `done` is unused now: the shard files are the record
     except Exception as e:
         note(f"  {label} FAILED: {type(e).__name__}: {str(e)[:220]}")
     drop_cache()
+    free()
 note(f"=== run end: {len(have_shards())} shards, {round(time.time()-T0)}s this session")
 '''
 
