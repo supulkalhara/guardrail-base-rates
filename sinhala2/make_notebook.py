@@ -20,36 +20,78 @@ OLD = HERE.parent / "colab" / "overnight-decision-guardrails.ipynb"
 NEW = HERE / "sweep.ipynb"
 RAW = "https://raw.githubusercontent.com/supulkalhara/guardrail-base-rates/main/sinhala2/corpus.jsonl"
 
-SETUP = '''#@title 1. Setup: GPU, Drive, packages
-# Scaled Sinhala guardrail sweep. Resumable by design: results are written to Drive after every
-# shard, so a lost runtime costs the shard in flight and nothing else. Re-run this notebook as
-# often as the free tier allows; it picks up exactly where it stopped.
-import os, time, json
-from google.colab import drive
-drive.mount("/content/drive")
-OUT = "/content/drive/MyDrive/guardrail-sweep"
-os.makedirs(f"{OUT}/shards", exist_ok=True)
+SETUP = '''#@title 1. Setup: GPU, storage, packages
+# Scaled Sinhala guardrail sweep. Resumable by design: every finished shard is committed to the
+# research repo, so a lost runtime costs the shard in flight and nothing else, and a new session
+# clones the repo and already knows what has been done.
+#
+# Storage needs a GitHub token in Colab Secrets (key icon, left sidebar) named GH_TOKEN, with
+# `repo` scope. Without one the run still works but writes only to /content, which dies with the
+# runtime. Drive is not used: a Workspace account can block third-party Drive access, and the
+# mount popup cannot always be reached.
+import os, time, json, subprocess
 T0 = time.time()
+REPO = "supulkalhara/guardrail-base-rates"
+WORK = "/content/repo"
+
+TOKEN = None
+try:
+    from google.colab import userdata
+    TOKEN = userdata.get("GH_TOKEN")
+except Exception as e:
+    print("no GH_TOKEN secret:", type(e).__name__)
+
+def sh(cmd, check=False):
+    r = subprocess.run(cmd, shell=True, cwd=WORK if os.path.isdir(WORK) else "/content",
+                       capture_output=True, text=True)
+    if check and r.returncode:
+        print(r.stdout[-2000:], r.stderr[-2000:])
+    return r
+
+if TOKEN and not os.path.isdir(WORK):
+    url = f"https://x-access-token:{TOKEN}@github.com/{REPO}"
+    r = subprocess.run(f"git clone --depth 1 {url} {WORK}", shell=True,
+                       capture_output=True, text=True)
+    print("clone:", "ok" if r.returncode == 0 else r.stderr[-400:].replace(TOKEN, "***"))
+    sh('git config user.email "sweep@colab.local" && git config user.name "colab-sweep"')
+
+DURABLE = bool(TOKEN) and os.path.isdir(WORK)
+OUT = f"{WORK}/sinhala2/sweepout" if DURABLE else "/content/sweepout"
+os.makedirs(f"{OUT}/shards", exist_ok=True)
 LOG = f"{OUT}/run.log"
 
 def note(*a):
     line = " ".join(str(x) for x in a)
     print(line, flush=True)
     with open(LOG, "a") as f:
-        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\\n")
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}" + chr(10))
+
+def push(msg):
+    """Commit and push whatever shards exist. Never fatal: a failed push leaves the shard on
+    disk, and the next push picks it up."""
+    if not DURABLE:
+        return
+    sh("git add -A sinhala2/sweepout")
+    if sh("git diff --cached --quiet").returncode == 0:
+        return
+    sh(f'git commit -q -m "sweep: {msg}"')
+    r = sh("git pull -q --rebase && git push -q")
+    if r.returncode:
+        note("  push failed, will retry next shard:", r.stderr[-160:])
+
+note("durable storage:", "repo" if DURABLE else "NONE, /content only (results die with the runtime)")
 
 !pip -q install flash-linear-attention causal-conv1d laya 2>&1 | tail -2
 import torch, transformers
 note("torch", torch.__version__, "| transformers", transformers.__version__, "|",
      torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NO GPU")
-note("free GPU memory GiB:", round(torch.cuda.mem_get_info()[0] / 2**30, 1) if torch.cuda.is_available() else 0)
 '''
 
 ITEMS = '''#@title 2. The corpus (built off-GPU, fetched from the repo)
 # corpus.jsonl is produced by sinhala2/build_corpus.py from the Hugging Face datasets-server and
 # committed to the repo, so the GPU session spends none of its life fetching data.
 import urllib.request, collections
-CORPUS = f"{OUT}/corpus.jsonl"
+CORPUS = f"{WORK}/sinhala2/corpus.jsonl" if DURABLE else f"{OUT}/corpus.jsonl"
 URL = "''' + RAW + '''"
 
 if not os.path.exists(CORPUS):
@@ -107,17 +149,17 @@ def note(*a):          # cell 3 redefines note() without the log; put the log ba
     line = " ".join(str(x) for x in a)
     print(line, flush=True)
     with open(LOG, "a") as f:
-        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\\n")
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}" + chr(10))
 
 SHARD = 500
 NSHARD = (len(items) + SHARD - 1) // SHARD
 CAP = float("inf")          # was 2100s per model, which is what cut d3-lite and d3-nano short
 
 def shard_name(label, k):
-    return f"{label}__{k:04d}.jsonl"
+    return f"{label}__{k:04d}.jsonl.gz"      # gzipped: ~10x smaller, so a week fits in the repo
 
 def have_shards():
-    return {p for p in os.listdir(f"{OUT}/shards") if p.endswith(".jsonl")}
+    return {p for p in os.listdir(f"{OUT}/shards") if p.endswith(".gz")}
 
 def sweep(repo, label, items, done, ask, every=500):
     """Replaces cell 3's sweep. Same call, but it writes one file per shard and writes each one
@@ -141,11 +183,13 @@ def sweep(repo, label, items, done, ask, every=500):
                 if bad > 100:
                     note(f"  {label}: {bad} errors in one shard, abandoning this model")
                     return total
+        import gzip
         tmp = f"{OUT}/shards/.{shard_name(label, k)}"
-        with open(tmp, "w") as f:
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\\n")
         os.replace(tmp, f"{OUT}/shards/{shard_name(label, k)}")   # atomic: no half shard is ever visible
+        push(f"{label} shard {k}")
         total += len(rows)
         note(f"  {label} shard {k}: {len(rows)} rows, {bad} errors, "
              f"{round(time.time()-t0)}s, {total}/{len(todo)*SHARD}")
@@ -228,18 +272,20 @@ for label, repo in REPOS.items():
 
 json.dump({"langs": langs, "n_items": len(full), "fertility": out},
           open(f"{OUT}/fertility.json", "w"), indent=1)
+push("fertility")
 print(f"\\nwritten to {OUT}/fertility.json")
 '''
 
 STATUS = '''#@title 6. Where the sweep stands
 import collections
-have = sorted(os.listdir(f"{OUT}/shards"))
-per = collections.Counter(p.split("__")[0] for p in have if p.endswith(".jsonl"))
+have = sorted(p for p in os.listdir(f"{OUT}/shards") if p.endswith(".gz"))
+per = collections.Counter(p.split("__")[0] for p in have)
 total = (len(items) + SHARD - 1) // SHARD
 print(f"{len(have)} shards on Drive, {total} per model\\n")
 for m, n in sorted(per.items(), key=lambda x: -x[1]):
     print(f"  {m:18s} {n:3d}/{total}  {'done' if n >= total else ''}")
-print(f"\\nrows: {sum(1 for p in have for _ in open(f'{OUT}/shards/{p}')):,}")
+import gzip
+print(f"\\nrows: {sum(1 for p in have for _ in gzip.open(f'{OUT}/shards/{p}', 'rt')):,}")
 print(f"log: {LOG}")
 '''
 

@@ -21,6 +21,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 SHARDS = HERE / "results" / "shards"
+SWEEPOUT = HERE / "sweepout" / "shards"   # where the Colab run commits them
 TABLES = HERE / "results" / "tables"
 WORDINGS = ["plain", "bounded", "refuse"]
 
@@ -108,13 +109,17 @@ def load():
     """Every shard present, plus the earlier run if it is still on disk, so nothing measured is
     thrown away. A malformed line is skipped and counted rather than killing the run."""
     rows, bad = [], 0
-    files = sorted(glob.glob(str(SHARDS / "*.jsonl")))
+    # The sweep writes .jsonl.gz; plain .jsonl is accepted too so hand-made shards still work.
+    files = sorted(glob.glob(str(SHARDS / "*.jsonl")) + glob.glob(str(SHARDS / "*.jsonl.gz"))
+                   + glob.glob(str(SWEEPOUT / "*.jsonl.gz")))
     legacy = HERE.parent / "sinhala" / "scores_colab.jsonl"
     if legacy.exists():
         files.append(str(legacy))
     for path in files:
         tag = "legacy" if path.endswith("scores_colab.jsonl") else "v2"
-        for line in open(path, encoding="utf-8"):
+        import gzip
+        op = gzip.open(path, "rt", encoding="utf-8") if path.endswith(".gz") else open(path, encoding="utf-8")
+        for line in op:
             line = line.strip()
             if not line:
                 continue
