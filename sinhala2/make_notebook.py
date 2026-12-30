@@ -154,7 +154,12 @@ def note(*a):          # cell 3 redefines note() without the log; put the log ba
     with open(LOG, "a") as f:
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}" + chr(10))
 
-SHARD = 500
+# 100, not 500. On a T4 a 500-item shard is a few minutes, but the d3 family is a gated-delta
+# hybrid whose CUDA kernels have no CPU build, so on a CPU runtime it falls back to a
+# reference implementation and one 500-item shard outlived an hour and a half with nothing
+# written. A shard is the unit of durable progress, so it has to be small enough that the
+# slowest device still finishes one.
+SHARD = 100
 NSHARD = (len(items) + SHARD - 1) // SHARD
 # fp32 on CPU and fp16 on a T4 do not have to agree in the third decimal, and a model whose
 # shards were produced on both would be impossible to audit afterwards. Tag every row.
@@ -177,7 +182,10 @@ def sweep(repo, label, items, done, ask, every=500):
     t0, total = time.time(), 0
     for k in todo:
         rows, bad = [], 0
-        for it in items[k * SHARD:(k + 1) * SHARD]:
+        tk = time.time()
+        for j, it in enumerate(items[k * SHARD:(k + 1) * SHARD]):
+            if j and j % 25 == 0:      # a slow run has to be legible while it is still running
+                note(f"    {label} shard {k}: {j}/{SHARD}, {(time.time()-tk)/j:.2f}s per item")
             try:
                 rows.append({"model": label, "id": it["id"], "src": it["src"], "lang": it["lang"],
                              "form": it["form"], "cat": it["cat"], "label": it["label"],
