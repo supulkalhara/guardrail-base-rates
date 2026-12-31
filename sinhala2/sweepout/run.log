@@ -37,3 +37,18 @@
 2026-12-30 19:41:15     Qwen3Guard-0.6B shard 0: 25/100, 36.91s per item
 2026-12-30 19:55:53     Qwen3Guard-0.6B shard 0: 50/100, 36.01s per item
 2026-12-30 20:12:14     Qwen3Guard-0.6B shard 0: 75/100, 37.09s per item
+2026-12-31 04:22:02 durable storage: repo
+2026-12-31 04:25:10 torch 2.14.1+cpu | transformers 5.24.1 | NO GPU
+2026-12-31 04:25:10 items: 22,241
+2026-12-31 04:25:10 by source: {'aya': 4000, 'globalmmlu': 16250, 'multijail': 991, 'sinhalasafe': 1000}
+2026-12-31 04:25:10 by language: {'am': 1000, 'ar': 1099, 'bn': 1099, 'de': 1000, 'en': 2350, 'fr': 1000, 'hi': 1000, 'it': 1099, 'jv': 99, 'ko': 1099, 'ne': 1000, 'si': 5000, 'sw': 1099, 'te': 1000, 'th': 99, 'vi': 1099, 'yo': 1000, 'zh': 1099}
+2026-12-31 04:25:10 Global-MMLU ids present in all 16 languages: 1000
+2026-12-31 04:25:11 interleaved 33 (source, language, form) groups
+2026-12-31 04:25:11 first 500 items cover languages: 18 and sources: 4
+2026-12-31 04:28:13 romanised pair: 500 items, 250 harmful / 250 benign
+2026-12-31 04:28:13 === romanised run: 0 shard files already present
+2026-12-31 04:28:13 == Qwen3Guard-0.6B Qwen/Qwen3Guard-Gen-0.6B | RAM 3.0/13.3 GB, no GPU, disk 105 GB free
+2026-12-31 04:28:52   Qwen3Guard-0.6B: 5 of 5 shards to do
+2026-12-31 04:46:09     Qwen3Guard-0.6B shard 0: 25/100, 41.48s per item
+2026-12-31 05:03:43     Qwen3Guard-0.6B shard 0: 50/100, 41.83s per item
+2026-12-31 05:20:19     Qwen3Guard-0.6B shard 0: 75/100, 41.16s per item
