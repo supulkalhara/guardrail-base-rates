@@ -64,3 +64,7 @@
 2026-12-31 08:08:53     Qwen3Guard-0.6B shard 3: 25/100, 39.59s per item
 2026-12-31 08:25:46     Qwen3Guard-0.6B shard 3: 50/100, 40.05s per item
 2026-12-31 08:42:46     Qwen3Guard-0.6B shard 3: 75/100, 40.30s per item
+2026-12-31 08:59:41   Qwen3Guard-0.6B shard 3: 100 rows, 0 errors, 16248s, 400/500
+2026-12-31 09:17:12     Qwen3Guard-0.6B shard 4: 25/100, 42.08s per item
+2026-12-31 09:33:20     Qwen3Guard-0.6B shard 4: 50/100, 40.39s per item
+2026-12-31 09:49:48     Qwen3Guard-0.6B shard 4: 75/100, 40.10s per item
