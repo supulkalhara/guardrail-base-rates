@@ -144,8 +144,9 @@ note("first 500 items cover languages:", len({i["lang"] for i in items[:500]}),
      "and sources:", len({i["src"] for i in items[:500]}))
 '''
 
-RUN = '''#@title 4. The long run (resumable, nothing capped)
-# Cell 3's model loaders are reused exactly as they were; only the three things that made the
+RUN = '''#@title 4. The sweep machinery (defines things, starts nothing)
+# Nothing here runs a model. Cell 3's loaders are reused exactly as they were; only the three
+# things that made the
 # earlier run perishable are replaced here: where results go, the per-model time cap, and the
 # fact that a dead runtime used to lose everything it had scored.
 def note(*a):          # cell 3 redefines note() without the log; put the log back
@@ -255,6 +256,11 @@ def resources():
             if torch.cuda.is_available() else "no GPU")
     return f"{ram}, {vram}, disk {shutil.disk_usage('/').free/2**30:.0f} GB free"
 
+'''
+
+GO = '''#@title 4c. Start the long run
+# Separate from cell 4 on purpose: cell 4 only defines things, so a CPU session can run cells
+# 1 to 4b and stop, and a session that only wants the romanised job never starts this one.
 note(f"=== run start: {len(have_shards())} shards already in the repo, {NSHARD} per model")
 for repo, label, fn in PLAN:
     note("==", label, repo, "|", resources())
@@ -376,7 +382,7 @@ def main():
                 "outputs": [], "source": text.splitlines(keepends=True)}
 
     nb = {
-        "cells": [cell(SETUP), cell(ITEMS), runners, cell(RUN), cell(ROMAN), cell(FERTILITY), cell(STATUS)],
+        "cells": [cell(SETUP), cell(ITEMS), runners, cell(RUN), cell(ROMAN), cell(GO), cell(FERTILITY), cell(STATUS)],
         "metadata": {"accelerator": "GPU",
                      "colab": {"provenance": [], "gpuType": "T4", "toc_visible": True},
                      "kernelspec": {"name": "python3", "display_name": "Python 3"},
