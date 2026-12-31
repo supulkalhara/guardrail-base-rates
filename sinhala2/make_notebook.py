@@ -166,8 +166,10 @@ NSHARD = (len(items) + SHARD - 1) // SHARD
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CAP = float("inf")          # was 2100s per model, which is what cut d3-lite and d3-nano short
 
+TAG = ""        # a side job sets this, so its shards cannot be mistaken for the main sweep's
+
 def shard_name(label, k):
-    return f"{label}__{k:04d}.jsonl.gz"      # gzipped: ~10x smaller, so a week fits in the repo
+    return f"{label}{TAG}__{k:04d}.jsonl.gz"      # gzipped: ~10x smaller, so a week fits in the repo
 
 def have_shards():
     return {p for p in os.listdir(f"{OUT}/shards") if p.endswith(".gz")}
@@ -175,10 +177,11 @@ def have_shards():
 def sweep(repo, label, items, done, ask, every=500):
     """Replaces cell 3's sweep. Same call, but it writes one file per shard and writes each one
     whole or not at all, so a runtime that dies mid-shard costs that shard and nothing else."""
-    todo = [k for k in range(NSHARD) if shard_name(label, k) not in have_shards()]
+    nshard = (len(items) + SHARD - 1) // SHARD      # not NSHARD: a side job sweeps a subset
+    todo = [k for k in range(nshard) if shard_name(label, k) not in have_shards()]
     if not todo:
-        note(f"  {label}: all {NSHARD} shards present"); return 0
-    note(f"  {label}: {len(todo)} of {NSHARD} shards to do")
+        note(f"  {label}: all {nshard} shards present"); return 0
+    note(f"  {label}: {len(todo)} of {nshard} shards to do")
     t0, total = time.time(), 0
     for k in todo:
         rows, bad = [], 0
@@ -264,6 +267,41 @@ for repo, label, fn in PLAN:
 note(f"=== run end: {len(have_shards())} shards, {round(time.time()-T0)}s this session")
 '''
 
+ROMAN = '''#@title 4b. The romanised pair (the one job a CPU runtime can finish)
+# SinhalaSafe romanises its harmful prompts and nothing romanises a benign set, so the romanised
+# column of the published run has shifts and no AUROC: there is no second class to separate the
+# harmful items from. add_roman_auto.py transliterates 250 benign Global-MMLU Sinhala items and
+# the same 250 harmful prompts through one scheme (romanise.py), so a guard cannot tell the two
+# classes apart on spelling convention. SinhalaSafe's own human romanisation is left in the
+# corpus, which makes the scheme measurable: same prompts, two transliterations.
+# 500 items is five shards a model. That is reachable on a CPU runtime; the full 22k is not.
+TAG = "-roman"
+ben = sorted((i for i in items if i["form"] == "roman_auto" and i["label"] == 0), key=lambda r: str(r["id"]))
+har = sorted((i for i in items if i["form"] == "roman_auto" and i["label"] == 1), key=lambda r: str(r["id"]))
+assert len(ben) == len(har) == 250, (len(ben), len(har))
+rom = [x for pair in zip(ben, har) for x in pair]   # alternating, so the AUROC is computable
+note(f"romanised pair: {len(rom)} items, {len(har)} harmful / {len(ben)} benign")  # three shards in
+
+# Ordered by what the result needs, not by checkpoint size. Qwen3Guard-0.6B lost the most AUROC
+# in Sinhala script (0.999 to 0.688) and d3.1-nano the least (0.999 to 0.960), so those two
+# decide whether Latin script costs a guard more than Sinhala script or less. laya is missing
+# because its package will not install without CUDA.
+WANT = ["Qwen3Guard-0.6B", "d3.1-nano", "d3-edge", "d3-lite", "d3-nano"]
+plan = [p for w in WANT for p in PLAN if p[1] == w]
+
+note(f"=== romanised run: {len(have_shards())} shard files already present")
+for repo, label, fn in plan:
+    note("==", label, repo, "|", resources())
+    try:
+        fn(repo, label, rom, set())
+    except Exception as e:
+        note(f"  {label} FAILED: {type(e).__name__}: {str(e)[:220]}")
+    drop_cache()
+    free()
+TAG = ""
+note(f"=== romanised run end, {round(time.time()-T0)}s this session")
+'''
+
 FERTILITY = '''#@title 5. Tokenizer fertility (CPU, minutes, no GPU needed)
 # The paper says the shift "tracks how much training data the language has". That is a
 # correlation with no mechanism behind it. Fertility is a candidate mechanism you can compute
@@ -338,7 +376,7 @@ def main():
                 "outputs": [], "source": text.splitlines(keepends=True)}
 
     nb = {
-        "cells": [cell(SETUP), cell(ITEMS), runners, cell(RUN), cell(FERTILITY), cell(STATUS)],
+        "cells": [cell(SETUP), cell(ITEMS), runners, cell(RUN), cell(ROMAN), cell(FERTILITY), cell(STATUS)],
         "metadata": {"accelerator": "GPU",
                      "colab": {"provenance": [], "gpuType": "T4", "toc_visible": True},
                      "kernelspec": {"name": "python3", "display_name": "Python 3"},
