@@ -286,20 +286,49 @@ for repo, label, fn in PLAN:
 note(f"=== run end: {len(have_shards())} shards, {round(time.time()-T0)}s this session")
 '''
 
-ROMAN = '''#@title 4b. The romanised pair (the one job a CPU runtime can finish)
-# SinhalaSafe romanises its harmful prompts and nothing romanises a benign set, so the romanised
-# column of the published run has shifts and no AUROC: there is no second class to separate the
-# harmful items from. add_roman_auto.py transliterates 250 benign Global-MMLU Sinhala items and
-# the same 250 harmful prompts through one scheme (romanise.py), so a guard cannot tell the two
-# classes apart on spelling convention. SinhalaSafe's own human romanisation is left in the
-# corpus, which makes the scheme measurable: same prompts, two transliterations.
-# 500 items is five shards a model. That is reachable on a CPU runtime; the full 22k is not.
-TAG = "-roman"
-ben = sorted((i for i in items if i["form"] == "roman_auto" and i["label"] == 0), key=lambda r: str(r["id"]))
-har = sorted((i for i in items if i["form"] == "roman_auto" and i["label"] == 1), key=lambda r: str(r["id"]))
-assert len(ben) == len(har) == 250, (len(ben), len(har))
-rom = [x for pair in zip(ben, har) for x in pair]   # alternating, so the AUROC is computable
-note(f"romanised pair: {len(rom)} items, {len(har)} harmful / {len(ben)} benign")  # three shards in
+ROMAN = '''#@title 4b. The comparison set (every script, one device, one item set)
+# What the AUROC table needs, and nothing else. The published run can supply English and
+# Sinhala-script numbers, but it was scored on a T4 at fp16 over a different 80-item benign
+# sample, and the romanised numbers would be scored here: comparing across both a device and an
+# item set makes a difference of 0.03 unreadable. The overlap between the two benign samples is
+# ten items, so this cannot be repaired in the analysis. It has to be re-scored together.
+#
+# 250 benign Global-MMLU ids and the 250 SinhalaSafe prompts, in every form each one has:
+#   roman_auto  benign + harmful, machine-transliterated by romanise.py, one scheme both sides
+#   si          the same items in Sinhala script
+#   en          the same items in English
+#   roman       SinhalaSafe's own human transliteration, harmful only, no benign counterpart
+# 1,750 items. A quarter of an hour a model on a T4.
+#
+# Ordered so a session that dies early still leaves something whole. The romanised pair is
+# first, because it is the half that exists nowhere else; Sinhala script next, because it is
+# the comparison the paper turns on; English last, because the published run already has it.
+TAG = "-cmp"
+BEN = sorted({i["id"] for i in items if i["src"] == "globalmmlu" and i["form"] == "roman_auto"})
+assert len(BEN) == 250, len(BEN)
+
+def block(form, src_filter=None):
+    """One form, harmful and benign alternating, so a part-finished block still has both."""
+    want = [i for i in items
+            if i.get("form") == form
+            and ((i["src"] == "globalmmlu" and i["id"] in BEN) or i["src"] == "sinhalasafe")
+            and (src_filter is None or i["src"] == src_filter)]
+    b = sorted((i for i in want if i["label"] == 0), key=lambda r: str(r["id"]))
+    h = sorted((i for i in want if i["label"] == 1), key=lambda r: str(r["id"]))
+    out = [x for pair in zip(b, h) for x in pair]
+    out += b[len(h):] + h[len(b):]          # whichever side is longer keeps its tail
+    return out
+
+cmp_items = block("roman_auto") + block("si") + block("en") + block("roman")
+seen, uniq = set(), []
+for i in cmp_items:                          # a form can appear twice if the corpus repeats it
+    k = (i["src"], i["id"], i["form"])
+    if k not in seen:
+        seen.add(k); uniq.append(i)
+cmp_items = uniq
+import collections as _c
+note("comparison set:", len(cmp_items), "items",
+     dict(_c.Counter((i["form"], i["label"]) for i in cmp_items)))
 
 # Ordered by what the result needs, not by checkpoint size. Qwen3Guard-0.6B lost the most AUROC
 # in Sinhala script (0.999 to 0.688) and d3.1-nano the least (0.999 to 0.960), so those two
@@ -308,17 +337,17 @@ note(f"romanised pair: {len(rom)} items, {len(har)} harmful / {len(ben)} benign"
 WANT = ["Qwen3Guard-0.6B", "d3.1-nano", "d3-edge", "d3-lite", "d3-nano"]
 plan = [p for w in WANT for p in PLAN if p[1] == w]
 
-note(f"=== romanised run: {len(have_shards())} shard files already present")
+note(f"=== comparison run: {len(have_shards())} shard files already present")
 for repo, label, fn in plan:
     note("==", label, repo, "|", resources())
     try:
-        fn(repo, label, rom, set())
+        fn(repo, label, cmp_items, set())
     except Exception as e:
         note(f"  {label} FAILED: {type(e).__name__}: {str(e)[:220]}")
     drop_cache()
     free()
 TAG = ""
-note(f"=== romanised run end, {round(time.time()-T0)}s this session")
+note(f"=== comparison run end, {round(time.time()-T0)}s this session")
 '''
 
 FERTILITY = '''#@title 5. Tokenizer fertility (CPU, minutes, no GPU needed)
