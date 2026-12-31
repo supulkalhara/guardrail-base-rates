@@ -25,24 +25,33 @@ SETUP = '''#@title 1. Setup: GPU, storage, packages
 # research repo, so a lost runtime costs the shard in flight and nothing else, and a new session
 # clones the repo and already knows what has been done.
 #
-# Storage needs a GitHub token in Colab Secrets (key icon, left sidebar) named GH_TOKEN, with
-# `repo` scope. Without one the run still works but writes only to /content, which dies with the
-# runtime. Drive is not used: a Workspace account can block third-party Drive access, and the
-# mount popup cannot always be reached.
+# Runs on Colab or on Kaggle. The only things that differ are where the secret is kept and
+# where scratch space lives, so this is one notebook rather than two that drift apart.
+# Storage needs a GitHub token with write access to this repo, named GH_TOKEN: on Colab in
+# Secrets (key icon, left sidebar), on Kaggle in Add-ons -> Secrets. Without one the run still
+# works but writes only to the session disk, which dies with the session. Drive is not used: a
+# Workspace account can block third-party Drive access, and the mount popup cannot be reached.
 import os, time, json, subprocess
 T0 = time.time()
 REPO = "supulkalhara/guardrail-base-rates"
-WORK = "/content/repo"
+HOME = "/kaggle/working" if os.path.isdir("/kaggle/working") else "/content"
+WORK = f"{HOME}/repo"
 
 TOKEN = None
 try:
-    from google.colab import userdata
+    from google.colab import userdata                 # Colab
     TOKEN = userdata.get("GH_TOKEN")
-except Exception as e:
-    print("no GH_TOKEN secret:", type(e).__name__)
+except Exception:
+    try:
+        from kaggle_secrets import UserSecretsClient  # Kaggle
+        TOKEN = UserSecretsClient().get_secret("GH_TOKEN")
+    except Exception:
+        TOKEN = os.environ.get("GH_TOKEN")            # anywhere else
+if not TOKEN:
+    print("no GH_TOKEN secret: the run works, but nothing it produces survives the session")
 
 def sh(cmd, check=False):
-    r = subprocess.run(cmd, shell=True, cwd=WORK if os.path.isdir(WORK) else "/content",
+    r = subprocess.run(cmd, shell=True, cwd=WORK if os.path.isdir(WORK) else HOME,
                        capture_output=True, text=True)
     if check and r.returncode:
         print(r.stdout[-2000:], r.stderr[-2000:])
@@ -53,10 +62,10 @@ if TOKEN and not os.path.isdir(WORK):
     r = subprocess.run(f"git clone --depth 1 {url} {WORK}", shell=True,
                        capture_output=True, text=True)
     print("clone:", "ok" if r.returncode == 0 else r.stderr[-400:].replace(TOKEN, "***"))
-    sh('git config user.email "sweep@colab.local" && git config user.name "colab-sweep"')
+    sh('git config user.email "sweep@local" && git config user.name "notebook-sweep"')
 
 DURABLE = bool(TOKEN) and os.path.isdir(WORK)
-OUT = f"{WORK}/sinhala2/sweepout" if DURABLE else "/content/sweepout"
+OUT = f"{WORK}/sinhala2/sweepout" if DURABLE else f"{HOME}/sweepout"
 os.makedirs(f"{OUT}/shards", exist_ok=True)
 LOG = f"{OUT}/run.log"
 
@@ -79,11 +88,15 @@ def push(msg):
     if r.returncode:
         note("  push failed, will retry next shard:", r.stderr[-160:])
 
-note("durable storage:", "repo" if DURABLE else "NONE, /content only (results die with the runtime)")
+note("host:", "Kaggle" if HOME.startswith("/kaggle") else "Colab",
+     "| durable storage:", "repo" if DURABLE else f"NONE, {HOME} only (results die with the session)")
 
 # One package per command: causal-conv1d has no wheel and fails to build without CUDA,
 # and in one combined command that failure also skipped laya, which is why the two laya
 # tokenizers are missing from the fertility table.
+# Separate line: Kaggle's image pins an older transformers than the d3 family needs, and this
+# has to happen before the loop below, not inside it.
+!pip -q install -U transformers 2>&1 | tail -1
 !for p in flash-linear-attention causal-conv1d laya; do pip -q install $p 2>&1 | tail -1; done
 import torch, transformers
 note("torch", torch.__version__, "| transformers", transformers.__version__, "|",
