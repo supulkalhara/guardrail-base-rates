@@ -65,6 +65,42 @@ def spearman(a, b, perms=20000, seed=0):
     return rho, (hits + 1) / (perms + 1)
 
 
+# Joshi et al. 2020, resource class per language, 0 (left behind) to 5 (most resourced), read from
+# microsoft.github.io/linguisticdiversity/assets/lang2tax.txt on 1 Jan 2027. That file lists
+# "sinhala" as 0 and "sinhalese" as 1; 0 is used here and the binary cut at 2 is the same either way.
+JOSHI = {"si": 0, "te": 1, "ne": 1, "sw": 2, "am": 2, "yo": 2, "bn": 3, "ko": 4, "hi": 4, "it": 4,
+         "vi": 4, "de": 5, "fr": 5, "ar": 5, "zh": 5}
+
+
+def compare(fert, shift, langs, draws=5000, seed=0):
+    """Does fertility beat knowing only that a language is low-resource? Correlates the shift with
+    fertility, with the Joshi class (sign flipped so that poorer is higher) and with a yes/no cut
+    at class 2, and resamples languages to put an interval on each and on the differences. Every
+    draw scores all three on the same languages, so the differences are paired."""
+    low = {"fertility": fert,
+           "class": [-JOSHI[l] for l in langs],
+           "low_resource": [1 if JOSHI[l] <= 2 else 0 for l in langs]}
+
+    def rhos(ix):
+        sr = ranks([shift[i] for i in ix])
+        return {k: pearson(ranks([v[i] for i in ix]), sr) for k, v in low.items()}
+
+    n, rnd = len(langs), random.Random(seed)
+    point = rhos(range(n))
+    boot = [b for b in (rhos([rnd.randrange(n) for _ in range(n)]) for _ in range(draws))
+            if None not in b.values()]
+
+    def ci(f):
+        xs = [f(b) for b in boot]
+        return [collect.pctl(xs, 0.025), collect.pctl(xs, 0.975)]
+
+    out = {k: {"rho": point[k], "ci": ci(lambda b: b[k])} for k in low}
+    for k in ("class", "low_resource"):
+        out[f"fertility_minus_{k}"] = {"diff": point["fertility"] - point[k],
+                                       "ci": ci(lambda b: b["fertility"] - b[k])}
+    return out
+
+
 def main():
     fert_path = HERE / "results" / "fertility.json"
     if not fert_path.exists():
@@ -103,6 +139,11 @@ def main():
               f"{n_items} paired items each")
         for lang, fr, sh, n, pp in sorted(pairs, key=lambda x: -x[1]):
             print(f"    {lang}  fertility {fr:4.2f}x en   shift {sh:+.4f}")
+        cmp = compare([x[1] for x in pairs], [x[2] for x in pairs], [x[0] for x in pairs])
+        out[m]["vs_resource"] = cmp
+        for k, v in cmp.items():
+            print(f"    {k:28s} {v.get('rho', v.get('diff')):+.3f} "
+                  f"[{v['ci'][0]:+.3f},{v['ci'][1]:+.3f}]")
         print()
         table.append((m, rho, p, len(pairs), n_items))
 
@@ -158,6 +199,9 @@ def demo():
     assert abs(pearson([1, 2, 3], [6, 4, 2]) + 1.0) < 1e-12
     r, p = spearman([1, 2, 3, 4, 5], [1, 2, 3, 4, 5], perms=2000)
     assert abs(r - 1.0) < 1e-12 and p < 0.02, (r, p)
+    ls = sorted(JOSHI)                      # a shift that is purely resource class
+    c = compare([1.0 + i % 4 for i in range(len(ls))], [-JOSHI[l] for l in ls], ls, draws=300)
+    assert abs(c["class"]["rho"] - 1) < 1e-9 and c["fertility_minus_class"]["ci"][1] < 0, c
     r, p = spearman([1, 2, 3, 4, 5, 6], [3, 1, 4, 1, 5, 9], perms=2000)
     assert -1 <= r <= 1 and 0 < p <= 1
     print("demo ok")

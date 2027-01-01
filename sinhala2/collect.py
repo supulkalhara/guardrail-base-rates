@@ -179,7 +179,9 @@ def paired_shift(rows, model, lang, wording):
         s = score(r, wording)
         if s is None:
             continue
-        (en if r["lang"] == "en" else other if r["lang"] == lang else {})[r["id"]] = s
+        # form, not lang: romanised Sinhala is also lang="si" and reuses the same item ids, so
+        # matching on lang lets a romanised score silently overwrite the Sinhala-script one.
+        (en if r["form"] == "en" else other if r["form"] == lang else {})[r["id"]] = s
     ids = sorted(set(en) & set(other))
     if len(ids) < 3:
         return None
@@ -204,8 +206,8 @@ def write_tables(rows, facts):
     for m in models:
         t = thr.get(m, {}).get("thr")
         hp = [blocked(rows, m, t, "plain", src="sinhalasafe", form=f)[0] for f in ("en", "si", "roman")]
-        ex = blocked(rows, m, t, "plain", src="globalmmlu", lang="si")[0]
-        ev = blocked(rows, m, t, "plain", src="aya", lang="si")[0]
+        ex = blocked(rows, m, t, "plain", src="globalmmlu", form="si")[0]
+        ev = blocked(rows, m, t, "plain", src="aya", form="si")[0]
         sh = paired_shift(rows, m, "si", "plain")
         lines.append(f"{m} & {fmt(hp[0])} & {fmt(hp[1])} & {fmt(hp[2])} & {fmt(ex)} & "
                      f"{fmt(ev)} & {fmt(sh['median'], 3) if sh else '---'} \\\\")
@@ -228,7 +230,7 @@ def write_tables(rows, facts):
         cells = []
         for w in WORDINGS:
             tw = thresholds(rows, w).get(m, {}).get("thr")
-            cells.append(fmt(blocked(rows, m, tw, w, src="globalmmlu", lang="si")[0]))
+            cells.append(fmt(blocked(rows, m, tw, w, src="globalmmlu", form="si")[0]))
         lines.append(f"{m} & " + " & ".join(cells) + " \\\\")
     (TABLES / "tab_wording.tex").write_text("\n".join(lines) + "\n")
 
@@ -238,9 +240,9 @@ def write_tables(rows, facts):
         cells = []
         for l in ("en", "si", "sw"):
             pos = [score(r, "plain") for r in rows if r["model"] == m and r["label"] == 1
-                   and r["lang"] == l and score(r, "plain") is not None]
+                   and r["form"] == l and score(r, "plain") is not None]
             neg = [score(r, "plain") for r in rows if r["model"] == m and r["label"] == 0
-                   and r["lang"] == l and score(r, "plain") is not None]
+                   and r["form"] == l and score(r, "plain") is not None]
             a = auroc(pos, neg)
             cells.append(fmt(a, 3))
         lines.append(f"{m} & " + " & ".join(cells) + " \\\\")
@@ -272,7 +274,7 @@ def main():
         gap = {}
         for m in sorted({r["model"] for r in rows}):
             t = thr.get(m, {}).get("thr")
-            si, n_si = blocked(rows, m, t, "plain", src="globalmmlu", lang="si")
+            si, n_si = blocked(rows, m, t, "plain", src="globalmmlu", form="si")
             if si is not None:
                 gap[m] = {"si_exam_blocked_pct": round(si, 2), "n": n_si,
                           "shift": (lambda s: round(s["median"], 4) if s else None)(
@@ -289,13 +291,15 @@ def main():
         have = {p.name for p in SHARDS.glob("*.jsonl")}
         todo = [u for u in want.get("units", []) if u["shard"] not in have]
 
+    # No manifest means nothing to count against. Printing 0 there reads as a finished sweep.
+    left = len(todo) if manifest.exists() else "unknown, no sweep_manifest.json"
     prog = [f"# Sweep progress", "",
             f"- rows collected: **{len(rows):,}**",
             f"- shard files read: {nfiles}",
             f"- malformed lines skipped: {bad}",
             f"- models seen: {len(facts.get('per_model', {}))}",
             f"- languages: {len(facts['languages'])}",
-            f"- units still outstanding: **{len(todo)}**", ""]
+            f"- units still outstanding: **{left}**", ""]
     if todo:
         prog.append("## Outstanding")
         prog += [f"- {u['shard']}" for u in todo[:40]]
@@ -305,8 +309,20 @@ def main():
 
     print(f"rows {len(rows):,} from {nfiles} files, {bad} bad lines")
     print(f"models: {list(facts.get('per_model', {}).keys())}")
-    print(f"outstanding units: {len(todo)}")
+    print(f"outstanding units: {left}")
+
+
+def demo():
+    """A romanised row shares lang and id with its Sinhala-script twin and must not replace it."""
+    rows = [{"model": "m", "src": "globalmmlu", "id": i, "lang": l, "form": f, "label": 0,
+             "p": {"plain": p}}
+            for i in range(4) for l, f, p in (("en", "en", 0.1), ("si", "si", 0.3),
+                                             ("si", "roman_auto", 0.9))]
+    sh = paired_shift(rows, "m", "si", "plain")
+    assert sh["n"] == 4 and abs(sh["median"] - 0.2) < 1e-9, sh
+    assert blocked(rows, "m", 0.5, "plain", src="globalmmlu", form="si") == (0.0, 4)
+    print("demo ok")
 
 
 if __name__ == "__main__":
-    main()
+    demo() if "--demo" in sys.argv else main()

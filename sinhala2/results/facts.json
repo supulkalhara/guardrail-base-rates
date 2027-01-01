@@ -1,9 +1,10 @@
 {
- "rows": 20703,
+ "rows": 21203,
  "malformed_lines": 0,
- "files_read": 1,
+ "files_read": 6,
  "per_model": {
   "Qwen3Guard-0.6B (legacy)": 3280,
+  "Qwen3Guard-0.6B (v2)": 500,
   "d3-edge (legacy)": 3280,
   "d3-lite (legacy)": 1803,
   "d3-nano (legacy)": 2500,
