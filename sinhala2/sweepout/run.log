@@ -966,3 +966,7 @@
 2027-01-02 19:51:09     d3-edge shard 127: 25/100, 0.14s per item
 2027-01-02 19:51:12     d3-edge shard 127: 50/100, 0.14s per item
 2027-01-02 19:51:16     d3-edge shard 127: 75/100, 0.14s per item
+2027-01-02 19:51:22   d3-edge shard 127: 100 rows, 0 errors, 2249s, 12800/22300
+2027-01-02 19:51:25     d3-edge shard 128: 25/100, 0.14s per item
+2027-01-02 19:51:29     d3-edge shard 128: 50/100, 0.14s per item
+2027-01-02 19:51:33     d3-edge shard 128: 75/100, 0.14s per item
