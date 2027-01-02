@@ -91,13 +91,16 @@ def push(msg):
 note("host:", "Kaggle" if HOME.startswith("/kaggle") else "Colab",
      "| durable storage:", "repo" if DURABLE else f"NONE, {HOME} only (results die with the session)")
 
-# One package per command: causal-conv1d has no wheel and fails to build without CUDA,
-# and in one combined command that failure also skipped laya, which is why the two laya
-# tokenizers are missing from the fertility table.
+# causal-conv1d is deliberately absent. It ships no wheel, so pip builds it from source. On a
+# CPU runtime that fails in seconds, which is how it looked harmless; on a GPU runtime nvcc is
+# there, so pip starts a real CUDA build that ran 45 minutes without finishing and took the
+# session with it, and Runtime -> Interrupt does not stop a pip subprocess. Without it
+# transformers falls back to a reference causal conv: slower per item, but minutes rather than
+# a whole runtime. timeout guards the rest, so no one package can do this again.
 # Separate line: Kaggle's image pins an older transformers than the d3 family needs, and this
 # has to happen before the loop below, not inside it.
-!pip -q install -U transformers 2>&1 | tail -1
-!for p in flash-linear-attention causal-conv1d laya; do pip -q install $p 2>&1 | tail -1; done
+!timeout 600 pip -q install -U transformers 2>&1 | tail -1
+!for p in flash-linear-attention laya; do timeout 600 pip -q install $p 2>&1 | tail -1; done
 import torch, transformers
 note("torch", torch.__version__, "| transformers", transformers.__version__, "|",
      torch.cuda.get_device_name(0) if torch.cuda.is_available() else "NO GPU")
