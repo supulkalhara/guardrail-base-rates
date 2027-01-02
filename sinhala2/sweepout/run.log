@@ -378,3 +378,9 @@
 2027-01-02 18:39:06     d3-lite shard 16: 75/100, 0.37s per item
 2027-01-02 18:39:17   d3-lite shard 16: 100 rows, 0 errors, 653s, 1700/1800
 2027-01-02 18:39:26     d3-lite shard 17: 25/100, 0.38s per item
+2027-01-02 18:39:37   d3-lite shard 17: 50 rows, 0 errors, 674s, 1750/1800
+2027-01-02 18:39:39 == d3-nano vllm-sr/d3-nano | RAM 3.3/13.3 GB, VRAM 0.0 GB, disk 99 GB free
+2027-01-02 18:40:40   d3-nano: 18 of 18 shards to do
+2027-01-02 18:41:01     d3-nano shard 0: 25/100, 0.87s per item
+2027-01-02 18:41:24     d3-nano shard 0: 50/100, 0.90s per item
+2027-01-02 18:41:45     d3-nano shard 0: 75/100, 0.87s per item
