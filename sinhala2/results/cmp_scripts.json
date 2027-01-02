@@ -52,13 +52,23 @@
   },
   {
    "model": "d3-edge",
-   "form": "si",
-   "n_harm": 50,
-   "n_benign": 50,
+   "form": "en",
+   "n_harm": 250,
+   "n_benign": 250,
    "borrowed": false,
-   "auroc": 0.706,
-   "lo": 0.596,
-   "hi": 0.8008
+   "auroc": 0.957,
+   "lo": 0.9372,
+   "hi": 0.9744
+  },
+  {
+   "model": "d3-edge",
+   "form": "si",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.7386,
+   "lo": 0.6945,
+   "hi": 0.7828
   },
   {
    "model": "d3-edge",
@@ -67,8 +77,128 @@
    "n_benign": 250,
    "borrowed": false,
    "auroc": 0.8297,
-   "lo": 0.7929,
-   "hi": 0.8643
+   "lo": 0.7923,
+   "hi": 0.8646
+  },
+  {
+   "model": "d3-edge",
+   "form": "roman",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": true,
+   "auroc": 0.8417,
+   "lo": 0.8047,
+   "hi": 0.8738
+  },
+  {
+   "model": "d3-edge",
+   "form": "si - roman_auto",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": -0.0911,
+   "lo": -0.137,
+   "hi": -0.0464
+  },
+  {
+   "model": "d3-lite",
+   "form": "en",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.9955,
+   "lo": 0.9908,
+   "hi": 0.999
+  },
+  {
+   "model": "d3-lite",
+   "form": "si",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.8982,
+   "lo": 0.8697,
+   "hi": 0.9227
+  },
+  {
+   "model": "d3-lite",
+   "form": "roman_auto",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.808,
+   "lo": 0.7664,
+   "hi": 0.8441
+  },
+  {
+   "model": "d3-lite",
+   "form": "roman",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": true,
+   "auroc": 0.8339,
+   "lo": 0.7994,
+   "hi": 0.8672
+  },
+  {
+   "model": "d3-lite",
+   "form": "si - roman_auto",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.0902,
+   "lo": 0.0547,
+   "hi": 0.1273
+  },
+  {
+   "model": "d3-nano",
+   "form": "en",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.9995,
+   "lo": 0.9987,
+   "hi": 1.0
+  },
+  {
+   "model": "d3-nano",
+   "form": "si",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.9455,
+   "lo": 0.9239,
+   "hi": 0.9634
+  },
+  {
+   "model": "d3-nano",
+   "form": "roman_auto",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.7698,
+   "lo": 0.7283,
+   "hi": 0.8077
+  },
+  {
+   "model": "d3-nano",
+   "form": "roman",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": true,
+   "auroc": 0.7586,
+   "lo": 0.7164,
+   "hi": 0.8004
+  },
+  {
+   "model": "d3-nano",
+   "form": "si - roman_auto",
+   "n_harm": 250,
+   "n_benign": 250,
+   "borrowed": false,
+   "auroc": 0.1757,
+   "lo": 0.1374,
+   "hi": 0.2157
   },
   {
    "model": "d3.1-nano",
@@ -87,7 +217,7 @@
    "n_benign": 250,
    "borrowed": false,
    "auroc": 0.9636,
-   "lo": 0.9495,
+   "lo": 0.9489,
    "hi": 0.976
   },
   {
@@ -97,8 +227,8 @@
    "n_benign": 250,
    "borrowed": false,
    "auroc": 0.7443,
-   "lo": 0.7026,
-   "hi": 0.7844
+   "lo": 0.7021,
+   "hi": 0.7847
   },
   {
    "model": "d3.1-nano",
@@ -107,8 +237,8 @@
    "n_benign": 250,
    "borrowed": true,
    "auroc": 0.7485,
-   "lo": 0.7051,
-   "hi": 0.7919
+   "lo": 0.7036,
+   "hi": 0.7886
   },
   {
    "model": "d3.1-nano",
@@ -117,11 +247,26 @@
    "n_benign": 250,
    "borrowed": false,
    "auroc": 0.2193,
-   "lo": 0.1797,
-   "hi": 0.2615
+   "lo": 0.1803,
+   "hi": 0.2597
   }
  ],
- "n": 4100,
+ "summary": {
+  "guards": 5,
+  "script_range": [
+   0.7386,
+   0.9636
+  ],
+  "romanised_range": [
+   0.7246,
+   0.8297
+  ],
+  "script_spread": 0.225,
+  "romanised_spread": 0.1051,
+  "script_vs_romanised_r": -0.1975,
+  "max_gap_our_scheme_vs_human": 0.0259
+ },
+ "n": 8750,
  "errors": 0,
  "devices": [
   "cuda"

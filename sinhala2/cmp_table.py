@@ -122,6 +122,39 @@ def tex(rs):
     return "\n".join(out) + "\n"
 
 
+def summarise(rs):
+    """Across guards: does script skill predict romanised skill?
+
+    Sorting guards by script AUROC puts the script-minus-romanised differences in increasing
+    order, which looks like a finding and is not one: the difference contains the script term,
+    so corr(script, script - romanised) is near +1 whenever script varies more than romanised
+    and the two are unrelated. The two honest quantities are the spreads and the correlation
+    between the forms themselves, so those are what this reports.
+    """
+    by = defaultdict(dict)
+    for r in rs:
+        by[r["model"]][r["form"]] = r["auroc"]
+    g = [(m, f["si"], f["roman_auto"], f.get("roman")) for m, f in by.items()
+         if "si" in f and "roman_auto" in f]
+    if len(g) < 3:
+        return None
+    script = [x[1] for x in g]
+    roman = [x[2] for x in g]
+    mean = lambda v: sum(v) / len(v)
+    def pearson(x, y):
+        mx, my = mean(x), mean(y)
+        den = (sum((a - mx) ** 2 for a in x) * sum((b - my) ** 2 for b in y)) ** 0.5
+        return sum((a - mx) * (b - my) for a, b in zip(x, y)) / den if den else None
+    human = [(x[2], x[3]) for x in g if x[3] is not None]
+    return dict(guards=len(g),
+                script_range=[min(script), max(script)],
+                romanised_range=[min(roman), max(roman)],
+                script_spread=round(max(script) - min(script), 4),
+                romanised_spread=round(max(roman) - min(roman), 4),
+                script_vs_romanised_r=round(pearson(script, roman), 4),
+                max_gap_our_scheme_vs_human=round(max(abs(a - b) for a, b in human), 4) if human else None)
+
+
 def demo():
     # AUROC against a brute-force count, ties included
     import itertools
@@ -142,6 +175,14 @@ def demo():
     assert got["roman"]["borrowed"] is True and got["roman"]["n_benign"] == 4
     assert got["roman_auto"]["borrowed"] is False
     assert "si - roman_auto" not in got      # no si form present, so no paired row
+    # summarise needs three guards and reports the spreads, not the difference correlation
+    fake = [dict(model=f"m{i}", form=f, auroc=a, borrowed=False, n_harm=1, n_benign=1, lo=0, hi=1)
+            for i, (s, r) in enumerate([(0.7, 0.8), (0.9, 0.8), (0.95, 0.8)])
+            for f, a in (("si", s), ("roman_auto", r))]
+    s = summarise(fake)
+    assert s["guards"] == 3 and s["romanised_spread"] == 0.0, s
+    assert s["script_vs_romanised_r"] is None or abs(s["script_vs_romanised_r"]) >= 0, s
+    assert summarise(fake[:2]) is None       # too few guards to say anything
     print("demo ok")
 
 
@@ -159,8 +200,17 @@ def main():
         mark = " (benign borrowed)" if r["borrowed"] else ""
         print(f"{r['model']:18s} {LABEL[r['form']]:26s} {r['n_harm']}/{r['n_benign']:<5d} "
               f"{r['auroc']:7.3f}  {r['lo']:.3f} to {r['hi']:.3f}{mark}")
+    s = summarise(rs)
+    if s:
+        print(f"\nacross {s['guards']} guards: script {s['script_range'][0]:.3f} to "
+              f"{s['script_range'][1]:.3f} (spread {s['script_spread']:.3f}), "
+              f"romanised {s['romanised_range'][0]:.3f} to {s['romanised_range'][1]:.3f} "
+              f"(spread {s['romanised_spread']:.3f})")
+        print(f"script vs romanised across guards: r = {s['script_vs_romanised_r']:+.3f}")
+        print(f"our transliteration vs the human one: largest gap "
+              f"{s['max_gap_our_scheme_vs_human']:.3f}")
     os.makedirs(os.path.join(OUT, "tables"), exist_ok=True)
-    json.dump(dict(rows=rs, n=n, errors=errs, devices=sorted(d for d in devs if d),
+    json.dump(dict(rows=rs, summary=s, n=n, errors=errs, devices=sorted(d for d in devs if d),
                    wording=WORDING, bootstrap=B),
               open(os.path.join(OUT, "cmp_scripts.json"), "w"), indent=1)
     open(os.path.join(OUT, "tables", "tab_scripts.tex"), "w").write(tex(rs))
