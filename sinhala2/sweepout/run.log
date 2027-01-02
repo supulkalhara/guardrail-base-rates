@@ -83,3 +83,20 @@
 2027-01-02 17:35:03     Qwen3Guard-0.6B shard 0: 25/100, 1.52s per item
 2027-01-02 17:35:21     Qwen3Guard-0.6B shard 0: 50/100, 1.11s per item
 2027-01-02 17:35:38     Qwen3Guard-0.6B shard 0: 75/100, 0.96s per item
+2027-01-02 17:35:57   Qwen3Guard-0.6B shard 0: 100 rows, 0 errors, 92s, 100/1800
+2027-01-02 17:36:15     Qwen3Guard-0.6B shard 1: 25/100, 0.69s per item
+2027-01-02 17:37:18 host: Colab | durable storage: repo
+2027-01-02 17:37:26 torch 2.14.1+cu130 | transformers 5.27.1 | Tesla T4
+2027-01-02 17:37:48 items: 22,241
+2027-01-02 17:37:48 by source: {'aya': 4000, 'globalmmlu': 16250, 'multijail': 991, 'sinhalasafe': 1000}
+2027-01-02 17:37:48 by language: {'am': 1000, 'ar': 1099, 'bn': 1099, 'de': 1000, 'en': 2350, 'fr': 1000, 'hi': 1000, 'it': 1099, 'jv': 99, 'ko': 1099, 'ne': 1000, 'si': 5000, 'sw': 1099, 'te': 1000, 'th': 99, 'vi': 1099, 'yo': 1000, 'zh': 1099}
+2027-01-02 17:37:48 Global-MMLU ids present in all 16 languages: 1000
+2027-01-02 17:37:48 interleaved 33 (source, language, form) groups
+2027-01-02 17:37:48 first 500 items cover languages: 18 and sources: 4
+2027-01-02 17:37:48 comparison set: 1750 items {('roman_auto', 0): 250, ('roman_auto', 1): 250, ('si', 0): 250, ('si', 1): 250, ('en', 0): 250, ('en', 1): 250, ('roman', 1): 250}
+2027-01-02 17:37:48 === comparison run: 6 shard files already present
+2027-01-02 17:37:48 == Qwen3Guard-0.6B Qwen/Qwen3Guard-Gen-0.6B | RAM 1.5/13.3 GB, VRAM 0.0 GB, disk 107 GB free
+2027-01-02 17:37:57   Qwen3Guard-0.6B: 17 of 18 shards to do
+2027-01-02 17:38:16     Qwen3Guard-0.6B shard 1: 25/100, 0.78s per item
+2027-01-02 17:38:33     Qwen3Guard-0.6B shard 1: 50/100, 0.73s per item
+2027-01-02 17:38:51     Qwen3Guard-0.6B shard 1: 75/100, 0.73s per item
