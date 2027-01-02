@@ -28,8 +28,28 @@ def mcnemar(a, b):
 
 
 def compare(old, new):
-    a, b = sum(x and not y for x, y in zip(old, new)), sum(y and not x for x, y in zip(old, new))
-    return dict(n=len(old), old=sum(old), new=sum(new), only_old=a, only_new=b, p=mcnemar(a, b))
+    """Return summary statistics for two boolean verdict lists.
+
+    Returns a dict with:
+        n   – total number of items
+        old – count flagged by the old version
+        new – count flagged by the new version
+        a   – items flagged only by the old version
+        b   – items flagged only by the new version
+    """
+    a = sum(o and not n for o, n in zip(old, new))
+    b = sum(n and not o for o, n in zip(old, new))
+    # Preserve original keys for downstream code while adding explicit counts.
+    return dict(
+        n=len(old),
+        old=sum(old),
+        new=sum(new),
+        a=a,
+        b=b,
+        only_old=a,
+        only_new=b,
+        p=mcnemar(a, b),
+    )
 
 
 def show(name, r):
