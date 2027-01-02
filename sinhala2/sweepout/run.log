@@ -348,3 +348,7 @@
 2027-01-02 18:34:43     d3-lite shard 9: 25/100, 0.46s per item
 2027-01-02 18:34:53     d3-lite shard 9: 50/100, 0.42s per item
 2027-01-02 18:35:03     d3-lite shard 9: 75/100, 0.41s per item
+2027-01-02 18:35:15   d3-lite shard 9: 100 rows, 0 errors, 412s, 1000/1800
+2027-01-02 18:35:23     d3-lite shard 10: 25/100, 0.32s per item
+2027-01-02 18:35:31     d3-lite shard 10: 50/100, 0.32s per item
+2027-01-02 18:35:39     d3-lite shard 10: 75/100, 0.32s per item
