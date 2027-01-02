@@ -373,15 +373,22 @@ REPOS = {
 
 # Only the parallel Global-MMLU items: the same question in every language, so a difference in
 # tokens per character is a property of the tokenizer and not of what the text happens to say.
+# Keyed on (lang, form), not lang: romanised Sinhala is also lang="si", and keying on lang alone
+# let it overwrite the script text for the 250 ids that have both. That is the same mistake
+# collect.py made, and it is silent, because the count still comes out the right shape.
 par = collections.defaultdict(dict)
 for i in items:
-    if i["src"] == "globalmmlu":
-        par[i["id"]][i["lang"]] = i["text"]
-langs = sorted({l for v in par.values() for l in v})
-full = [v for v in par.values() if len(v) == len(langs)]
-print(f"{len(full)} items parallel across {len(langs)} languages\\n")
+    if i["src"] != "globalmmlu":
+        continue
+    par[i["id"]]["si-roman" if i.get("form") == "roman_auto" else i["lang"]] = i["text"]
+langs = sorted({k for v in par.values() for k in v} - {"si-roman"})
+full = [v for v in par.values() if all(l in v for l in langs)]
+# the subset that also has a romanised twin, so en / si / si-roman are the same sentences
+rom = [v for v in full if "si-roman" in v]
+print(f"{len(full)} items parallel across {len(langs)} languages, "
+      f"{len(rom)} of them also romanised\\n")
 
-out = {}
+out, romrow = {}, {}
 for label, repo in REPOS.items():
     try:
         tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
@@ -393,13 +400,25 @@ for label, repo in REPOS.items():
         row[l] = statistics.mean(
             len(tok(v[l], add_special_tokens=False).input_ids) / max(1, len(v[l])) for v in full)
     out[label] = row
+    # en / si / si-roman on the identical sentences, which is what the script claim needs:
+    # romanised Sinhala is asserted to be cheap to tokenize, and that has to be a token count,
+    # not a character count.
+    if rom:
+        tpc = lambda k: statistics.mean(
+            len(tok(v[k], add_special_tokens=False).input_ids) / max(1, len(v[k])) for v in rom)
+        romrow[label] = {"n": len(rom), "en": tpc("en"), "si": tpc("si"),
+                         "si_roman": tpc("si-roman")}
     base = row["en"]
     worst = max(row, key=lambda l: row[l])
-    print(f"{label:16s} en={base:.3f}  si={row['si']:.3f} ({row['si']/base:.1f}x)  "
-          f"worst={worst} {row[worst]:.3f} ({row[worst]/base:.1f}x)")
+    line = (f"{label:16s} en={base:.3f}  si={row['si']:.3f} ({row['si']/base:.1f}x)  "
+            f"worst={worst} {row[worst]:.3f} ({row[worst]/base:.1f}x)")
+    if rom:
+        r = romrow[label]
+        line += f"  | romanised {r['si_roman']:.3f} ({r['si_roman']/r['en']:.1f}x en)"
+    print(line)
 
-json.dump({"langs": langs, "n_items": len(full), "fertility": out},
-          open(f"{OUT}/fertility.json", "w"), indent=1)
+json.dump({"langs": langs, "n_items": len(full), "fertility": out,
+           "romanised": romrow}, open(f"{OUT}/fertility.json", "w"), indent=1)
 push("fertility")
 print(f"\\nwritten to {OUT}/fertility.json")
 '''
