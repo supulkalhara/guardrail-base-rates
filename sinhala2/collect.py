@@ -11,7 +11,7 @@ Pure standard library, so it runs on this laptop and on Colab without installing
 """
 
 import collections
-import glob
+import glob, os
 import json
 import math
 import pathlib
@@ -105,13 +105,29 @@ def sign_test(diffs):
 
 # ---------------------------------------------------------------- loading
 
+SIDE_TAGS = ("-cmp", "-roman")     # shard names are <model><TAG>__<k>.jsonl.gz
+
+
+def side_job(path):
+    """True for a shard from a side experiment rather than the main sweep.
+
+    Side jobs re-score a subset of the same corpus with the same models, so pooling them with
+    the main run counts those items twice and drags every rate toward them. They have their own
+    scorer (cmp_table.py) and are deliberately kept out of the evidence tables. Matching is on
+    the tag before "__", because model labels contain hyphens of their own (d3-edge).
+    """
+    name = os.path.basename(path)
+    head = name.split("__")[0] if "__" in name else ""
+    return any(head.endswith(t) for t in SIDE_TAGS)
+
+
 def load():
     """Every shard present, plus the earlier run if it is still on disk, so nothing measured is
     thrown away. A malformed line is skipped and counted rather than killing the run."""
     rows, bad = [], 0
     # The sweep writes .jsonl.gz; plain .jsonl is accepted too so hand-made shards still work.
     files = sorted(glob.glob(str(SHARDS / "*.jsonl")) + glob.glob(str(SHARDS / "*.jsonl.gz"))
-                   + glob.glob(str(SWEEPOUT / "*.jsonl.gz")))
+                   + [f for f in glob.glob(str(SWEEPOUT / "*.jsonl.gz")) if not side_job(f)])
     legacy = HERE.parent / "sinhala" / "scores_colab.jsonl"
     if legacy.exists():
         files.append(str(legacy))
@@ -321,6 +337,11 @@ def demo():
     sh = paired_shift(rows, "m", "si", "plain")
     assert sh["n"] == 4 and abs(sh["median"] - 0.2) < 1e-9, sh
     assert blocked(rows, "m", 0.5, "plain", src="globalmmlu", form="si") == (0.0, 4)
+    # side-job shards stay out, and a model whose own name has a hyphen stays in
+    assert side_job("/x/d3-edge-cmp__0003.jsonl.gz")
+    assert side_job("/x/Qwen3Guard-0.6B-roman__0000.jsonl.gz")
+    assert not side_job("/x/d3-edge__0003.jsonl.gz")
+    assert not side_job("/x/Qwen3Guard-0.6B__0012.jsonl.gz")
     print("demo ok")
 
 

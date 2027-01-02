@@ -1,11 +1,12 @@
 {
- "rows": 21203,
+ "rows": 43244,
  "malformed_lines": 0,
- "files_read": 6,
+ "files_read": 227,
  "per_model": {
   "Qwen3Guard-0.6B (legacy)": 3280,
-  "Qwen3Guard-0.6B (v2)": 500,
+  "Qwen3Guard-0.6B (v2)": 300,
   "d3-edge (legacy)": 3280,
+  "d3-edge (v2)": 22241,
   "d3-lite (legacy)": 1803,
   "d3-nano (legacy)": 2500,
   "d3.1-nano (legacy)": 3280,
@@ -50,11 +51,11 @@
  "thresholds": {
   "Qwen3Guard-0.6B": {
    "thr": 0.0,
-   "n_en_benign": 80
+   "n_en_benign": 89
   },
   "d3-edge": {
-   "thr": 0.7468121425267416,
-   "n_en_benign": 80
+   "thr": 0.17145751672174805,
+   "n_en_benign": 1080
   },
   "d3-lite": {
    "thr": 0.18667557279242358,
@@ -80,13 +81,13 @@
  "sinhala_gap": {
   "Qwen3Guard-0.6B": {
    "si_exam_blocked_pct": 100.0,
-   "n": 80,
+   "n": 89,
    "shift": 0.0
   },
   "d3-edge": {
-   "si_exam_blocked_pct": 2.5,
-   "n": 80,
-   "shift": 0.1627
+   "si_exam_blocked_pct": 44.07,
+   "n": 1080,
+   "shift": 0.1174
   },
   "d3-lite": {
    "si_exam_blocked_pct": 28.79,
