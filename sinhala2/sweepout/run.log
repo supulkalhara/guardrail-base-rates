@@ -306,3 +306,9 @@
 2027-01-02 18:27:47     d3-edge shard 16: 75/100, 0.17s per item
 2027-01-02 18:27:53   d3-edge shard 16: 100 rows, 0 errors, 427s, 1700/1800
 2027-01-02 18:27:58     d3-edge shard 17: 25/100, 0.18s per item
+2027-01-02 18:28:04   d3-edge shard 17: 50 rows, 0 errors, 438s, 1750/1800
+2027-01-02 18:28:05 == d3-lite vllm-sr/d3-lite | RAM 3.2/13.3 GB, VRAM 0.0 GB, disk 101 GB free
+2027-01-02 18:28:23   d3-lite: 18 of 18 shards to do
+2027-01-02 18:28:32     d3-lite shard 0: 25/100, 0.37s per item
+2027-01-02 18:28:42     d3-lite shard 0: 50/100, 0.38s per item
+2027-01-02 18:28:51     d3-lite shard 0: 75/100, 0.37s per item
