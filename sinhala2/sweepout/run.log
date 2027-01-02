@@ -412,3 +412,7 @@
 2027-01-02 18:51:39     d3-nano shard 7: 25/100, 0.94s per item
 2027-01-02 18:52:01     d3-nano shard 7: 50/100, 0.91s per item
 2027-01-02 18:52:25     d3-nano shard 7: 75/100, 0.92s per item
+2027-01-02 18:52:50   d3-nano shard 7: 100 rows, 0 errors, 731s, 800/1800
+2027-01-02 18:53:14     d3-nano shard 8: 25/100, 0.95s per item
+2027-01-02 18:53:38     d3-nano shard 8: 50/100, 0.94s per item
+2027-01-02 18:54:00     d3-nano shard 8: 75/100, 0.93s per item
