@@ -9,8 +9,11 @@ has been done. That is what makes a 12-hour limit survivable.
 
 ## Why Kaggle as well as Colab
 
-Free Colab gives one GPU session per account with no published quota, and it has been refusing
-GPU backends outright. Kaggle's quota is published and separate from Colab's:
+Free Colab gives one GPU session per account with no published quota, and it refuses a GPU
+backend outright once that account is spent. The refusal is exhaustion, not a block: every
+account was refused on 31 Dec and the university account was granted a T4 again on 2 Jan. So
+Colab is usable, just not on demand, which is the reason to have Kaggle as well. Kaggle's quota
+is published and separate from Colab's:
 
 | | Colab (free) | Kaggle (free) |
 |---|---|---|
@@ -27,7 +30,8 @@ names are keyed on model and index, so two hosts writing the same shard would ra
 
 Steps 1, 2 and 4 need your account and your token, so they are yours to do. The rest is done.
 
-1. **Create the account** at kaggle.com.
+1. **Sign in** at kaggle.com. You already have an account, the one the CS3110 lab notebooks
+   were published under, so there is nothing to create.
 2. **Verify the phone number** under Settings if the accelerator or Internet toggle is greyed
    out. Kaggle's own documentation does not say phone verification is required, so do this only
    if the toggles are actually locked, not pre-emptively.
