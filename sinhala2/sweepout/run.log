@@ -1344,3 +1344,9 @@
 2027-01-02 20:19:26     d3-edge shard 221: 75/100, 0.16s per item
 2027-01-02 20:19:32   d3-edge shard 221: 100 rows, 0 errors, 3939s, 22200/22300
 2027-01-02 20:19:36     d3-edge shard 222: 25/100, 0.15s per item
+2027-01-02 20:19:41   d3-edge shard 222: 41 rows, 0 errors, 3948s, 22241/22300
+2027-01-02 20:19:42 == Qwen3Guard-0.6B Qwen/Qwen3Guard-Gen-0.6B | RAM 5.3/13.3 GB, VRAM 0.0 GB, disk 95 GB free
+2027-01-02 20:19:53   Qwen3Guard-0.6B: 223 of 223 shards to do
+2027-01-02 20:20:10     Qwen3Guard-0.6B shard 0: 25/100, 0.67s per item
+2027-01-02 20:20:26     Qwen3Guard-0.6B shard 0: 50/100, 0.66s per item
+2027-01-02 20:20:43     Qwen3Guard-0.6B shard 0: 75/100, 0.67s per item
